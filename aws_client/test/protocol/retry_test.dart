@@ -4,11 +4,13 @@ import 'package:aws_client/src/shared/src/credentials.dart';
 import 'package:aws_client/src/shared/src/protocol/endpoint.dart';
 import 'package:aws_client/src/shared/src/protocol/json.dart';
 import 'package:aws_client/src/shared/src/protocol/query.dart';
+import 'package:aws_client/src/shared/src/protocol/rest_xml.dart';
 import 'package:aws_client/src/shared/src/protocol/retry.dart';
 import 'package:aws_client/src/shared/src/protocol/shared.dart';
 import 'package:http/http.dart';
 import 'package:http/testing.dart';
 import 'package:test/test.dart';
+import 'package:xml/xml.dart';
 
 RetryOptions _noSleep({
   int maxAttempts = 3,
@@ -316,6 +318,115 @@ void main() {
 
       expect(attempts, 2);
       expect(elem.name.local, 'DoResponse');
+    });
+
+    // A 5xx from a proxy or load balancer often has no XML body.
+    const nonXmlBodies = {
+      'an empty': '',
+      'an HTML': '<html><body><h1>503 Service Unavailable</h1></body>',
+      'a plain-text': 'Service Unavailable',
+    };
+
+    QueryProtocol queryProtocol(Client client, {int maxAttempts = 3}) =>
+        QueryProtocol(
+          client: client,
+          service: ServiceMetadata(endpointPrefix: 'test'),
+          region: 'us-east-1',
+          credentials: AwsClientCredentials(accessKey: 'ak', secretKey: 'sk'),
+          retryOptions: _noSleep(maxAttempts: maxAttempts),
+        );
+
+    Future<XmlElement> sendQuery(QueryProtocol protocol) => protocol.send(
+          const {},
+          method: 'POST',
+          requestUri: '/',
+          exceptionFnMap: const {},
+          version: '2011-01-01',
+          action: 'Do',
+        );
+
+    RestXmlProtocol restXmlProtocol(Client client, {int maxAttempts = 3}) =>
+        RestXmlProtocol(
+          client: client,
+          service: ServiceMetadata(endpointPrefix: 'test'),
+          region: 'us-east-1',
+          credentials: AwsClientCredentials(accessKey: 'ak', secretKey: 'sk'),
+          retryOptions: _noSleep(maxAttempts: maxAttempts),
+        );
+
+    Future<RestXmlResponse> sendRestXml(RestXmlProtocol protocol) =>
+        protocol.send(
+          method: 'GET',
+          requestUri: '/',
+          exceptionFnMap: const {},
+        );
+
+    for (final MapEntry(key: label, value: body) in nonXmlBodies.entries) {
+      test('QueryProtocol retries a 503 with $label body', () async {
+        var attempts = 0;
+        final client = MockClient((rq) async {
+          attempts++;
+          return attempts == 1
+              ? Response(body, 503)
+              : Response('<DoResponse/>', 200);
+        });
+
+        final elem = await sendQuery(queryProtocol(client));
+
+        expect(attempts, 2);
+        expect(elem.name.local, 'DoResponse');
+      });
+
+      test('RestXmlProtocol retries a 503 with $label body', () async {
+        var attempts = 0;
+        final client = MockClient((rq) async {
+          attempts++;
+          return attempts == 1 ? Response(body, 503) : Response('<Ok/>', 200);
+        });
+
+        final rs = await sendRestXml(restXmlProtocol(client));
+
+        expect(attempts, 2);
+        expect(rs.body.name.local, 'Ok');
+      });
+    }
+
+    test('QueryProtocol surfaces a non-XML 5xx as a GenericAwsException',
+        () async {
+      final client = MockClient((rq) async => Response('<html>', 502));
+
+      await expectLater(
+        sendQuery(queryProtocol(client, maxAttempts: 1)),
+        throwsA(isA<GenericAwsException>()
+            .having((e) => e.statusCode, 'statusCode', 502)
+            .having((e) => e.code, 'code', '502')),
+      );
+    });
+
+    test('QueryProtocol surfaces an XML error of another shape by status',
+        () async {
+      final client = MockClient(
+          (rq) async => Response('<html><body>Bad Gateway</body></html>', 502));
+
+      await expectLater(
+        sendQuery(queryProtocol(client, maxAttempts: 1)),
+        throwsA(isA<GenericAwsException>()
+            .having((e) => e.statusCode, 'statusCode', 502)),
+      );
+    });
+
+    test('QueryProtocol still maps a bare <Error> to its code', () async {
+      final client = MockClient((rq) async => Response(
+          '<Error><Code>AccessDenied</Code><Message>no</Message></Error>',
+          403));
+
+      await expectLater(
+        sendQuery(queryProtocol(client)),
+        throwsA(isA<GenericAwsException>()
+            .having((e) => e.code, 'code', 'AccessDenied')
+            .having((e) => e.message, 'message', 'no')
+            .having((e) => e.statusCode, 'statusCode', 403)),
+      );
     });
   });
 }

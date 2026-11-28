@@ -1,5 +1,6 @@
 import '../../../shared/shared.dart';
 import '../../aws_credential_providers.dart';
+import 'metadata_client.dart';
 
 // Ordered to match the official AWS SDKs: static env, then web identity
 // (EKS IRSA / OIDC), then the shared config profile (SSO, static or assumed
@@ -11,9 +12,23 @@ const List<AwsClientCredentialsProvider> _defaultChain = [
   fromSso,
   fromIni,
   fromProcess,
-  fromContainer,
-  fromInstanceMetaDataService,
+  _fromMetadataEndpoints,
 ];
+
+// Like the official SDKs, the link-local endpoints get an HTTP client of their
+// own rather than the service client's. Off EC2 nothing answers there: the
+// providers give up after their timeout, but the connection attempt carries on
+// until the OS abandons it (over a minute) and keeps the process from exiting.
+// Force-closing this client cancels it.
+Future<AwsClientCredentials?> _fromMetadataEndpoints({Client? client}) async {
+  final metadataClient = createMetadataClient();
+  try {
+    return await fromContainer(client: metadataClient) ??
+        await fromInstanceMetaDataService(client: metadataClient);
+  } finally {
+    metadataClient.close();
+  }
+}
 
 Future<AwsClientCredentials?> _resolveChain({Client? client}) async {
   for (final provider in _defaultChain) {

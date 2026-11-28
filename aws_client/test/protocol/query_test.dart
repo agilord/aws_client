@@ -1,10 +1,11 @@
 import 'package:aws_client/src/shared/src/credentials.dart';
 import 'package:aws_client/src/shared/src/protocol/endpoint.dart';
 import 'package:aws_client/src/shared/src/protocol/query.dart';
+import 'package:aws_client/src/shared/src/protocol/retry.dart';
+import 'package:aws_client/src/shared/src/protocol/shared.dart';
 import 'package:http/http.dart';
 import 'package:http/testing.dart';
 import 'package:test/test.dart';
-import 'package:xml/xml.dart';
 
 void main() {
   group('QueryProtocol.sendRaw', () {
@@ -19,21 +20,19 @@ void main() {
         service: ServiceMetadata(endpointPrefix: 'endpointPrefix'),
         region: 'us-west-2',
         credentials: AwsClientCredentials(accessKey: '', secretKey: ''),
+        retryOptions: RetryOptions.disabled(),
       );
-      Object? theError;
-      try {
-        await protocol.send({},
+      await expectLater(
+        protocol.send({},
             action: 'action',
             version: 'version',
             method: 'POST',
             requestUri: 'requestUri',
-            exceptionFnMap: {});
-      } catch (error) {
-        expect(error.toString(),
-            'XmlParserException: Expected a single root element at 1:1');
-        theError = error;
-      }
-      expect(theError, isA<XmlParserException>());
+            exceptionFnMap: {}),
+        throwsA(isA<GenericAwsException>()
+            .having((e) => e.code, 'code', '500')
+            .having((e) => e.statusCode, 'statusCode', 500)),
+      );
     });
 
     test('surfaces a service error whose ErrorResponse omits <Type>', () async {
