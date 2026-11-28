@@ -1,6 +1,5 @@
 import 'dart:typed_data';
 
-import 'package:collection/collection.dart' show IterableExtension;
 import 'package:http/http.dart';
 import 'package:xml/xml.dart';
 
@@ -98,39 +97,8 @@ class RestXmlProtocol {
         ));
 
         if (rs.statusCode < 200 || rs.statusCode >= 300) {
-          final body = await rs.stream.bytesToString();
-          XmlDocument? root;
-          if (body.isNotEmpty == true) {
-            root = XmlDocument.parse(body);
-          }
-          final elem = root?.rootElement;
-
-          if (elem?.name.local == 'ErrorResponse') {
-            final error = elem!.findElements('Error').first;
-            final type =
-                error.findElements('Type').firstOrNull?.innerText ?? '';
-            final code =
-                error.findElements('Code').firstOrNull?.innerText ?? '';
-            final message =
-                error.findElements('Message').firstOrNull?.innerText ?? '';
-            final fn = lookupExceptionFn(exceptionFnMap, code);
-            final exception = fn != null
-                ? fn(type, message)
-                : GenericAwsException(type: type, code: code, message: message);
-            throw attachResponseMeta(exception, rs);
-          } else if (elem?.name.local == 'Error') {
-            final code =
-                elem!.findElements('Code').firstOrNull?.innerText ?? '';
-            final message =
-                elem.findElements('Message').firstOrNull?.innerText ?? '';
-            final fn = lookupExceptionFn(exceptionFnMap, code);
-            final exception = fn != null
-                ? fn('', message)
-                : GenericAwsException(code: code, message: message);
-            throw attachResponseMeta(exception, rs);
-          } else {
-            throwException(rs, body, exceptionFnMap);
-          }
+          throwXmlException(
+              rs, await rs.stream.bytesToString(), exceptionFnMap);
         }
         return rs;
       },

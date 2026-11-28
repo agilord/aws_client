@@ -83,6 +83,32 @@ final s3 = S3(
 );
 ```
 
+## Retries
+
+Failed requests are retried automatically, like the `standard` retry mode of
+the official AWS SDKs. A request is retried when it fails with a throttling
+error (such as `ThrottlingException` or
+`ProvisionedThroughputExceededException`), an HTTP 429, 500, 502, 503 or 504
+response, or a transport error such as a dropped connection. It gets three
+attempts in total, with full-jitter exponential backoff (100 ms base, 20 s cap)
+that honors a `Retry-After` delay given in seconds. Each attempt is signed
+afresh.
+
+Every operation is retried this way, including ones that are not idempotent.
+To tune retrying or turn it off, pass `retryOptions` when building a client:
+
+```dart
+final sqs = Sqs(
+  region: 'us-west-1',
+  retryOptions: RetryOptions(maxAttempts: 5),
+);
+
+final s3 = S3(
+  region: 'us-west-1',
+  retryOptions: RetryOptions.disabled(),
+);
+```
+
 ## Usage examples
 
 ##### S3

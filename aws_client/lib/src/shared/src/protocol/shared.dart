@@ -422,3 +422,53 @@ Never throwException(StreamedResponse rs, String body,
         );
   throw attachResponseMeta(exception, rs);
 }
+
+/// Throws the exception for an XML error response: either
+/// `<ErrorResponse><Error>...</Error></ErrorResponse>` or a bare `<Error>`.
+///
+/// A body that is empty, is not XML or has another shape (such as a proxy's
+/// HTML error page) falls back to [throwException], so the exception still
+/// carries the HTTP status and a 5xx is retried like any other.
+Never throwXmlException(
+  StreamedResponse rs,
+  String body,
+  Map<String, AwsExceptionFn> exceptionFnMap, {
+  XmlElement? root,
+}) {
+  final elem = root ?? _tryParseXmlRoot(body);
+  final errorResponse = elem?.name.local == 'ErrorResponse'
+      ? elem!.findElements('Error').firstOrNull
+      : null;
+  if (errorResponse != null) {
+    final type =
+        errorResponse.findElements('Type').firstOrNull?.innerText ?? '';
+    final code =
+        errorResponse.findElements('Code').firstOrNull?.innerText ?? '';
+    final message =
+        errorResponse.findElements('Message').firstOrNull?.innerText ?? '';
+    final fn = lookupExceptionFn(exceptionFnMap, code);
+    final exception = fn != null
+        ? fn(type, message)
+        : GenericAwsException(type: type, code: code, message: message);
+    throw attachResponseMeta(exception, rs);
+  }
+  if (elem?.name.local == 'Error') {
+    final code = elem!.findElements('Code').firstOrNull?.innerText ?? '';
+    final message = elem.findElements('Message').firstOrNull?.innerText ?? '';
+    final fn = lookupExceptionFn(exceptionFnMap, code);
+    final exception = fn != null
+        ? fn('', message)
+        : GenericAwsException(code: code, message: message);
+    throw attachResponseMeta(exception, rs);
+  }
+  throwException(rs, body, exceptionFnMap);
+}
+
+XmlElement? _tryParseXmlRoot(String body) {
+  if (body.isEmpty) return null;
+  try {
+    return XmlDocument.parse(body).rootElement;
+  } on XmlException {
+    return null;
+  }
+}

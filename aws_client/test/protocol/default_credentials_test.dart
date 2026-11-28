@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:test/test.dart';
@@ -8,6 +9,7 @@ import 'package:test/test.dart';
 // with an environment stripped of any AWS configuration on this machine.
 Future<Map<String, List<String>>> _run(
   String mode, {
+  int requests = 1,
   Map<String, String> environment = const {},
 }) async {
   final env = {
@@ -15,11 +17,12 @@ Future<Map<String, List<String>>> _run(
       if (!e.key.startsWith('AWS_')) e.key: e.value,
     // Hide ~/.aws without changing HOME, which the Dart tooling needs.
     'AWS_SHARED_CREDENTIALS_FILE': '${Directory.systemTemp.path}/no-such-file',
+    'AWS_CONFIG_FILE': '${Directory.systemTemp.path}/no-such-file',
     ...environment,
   }..removeWhere((_, value) => value.isEmpty);
   final result = await Process.run(
     Platform.resolvedExecutable,
-    ['run', 'test/protocol/default_credentials_script.dart', mode],
+    ['run', 'test/protocol/default_credentials_script.dart', mode, '$requests'],
     environment: env,
     includeParentEnvironment: false,
   );
@@ -36,6 +39,39 @@ Future<Map<String, List<String>>> _run(
   return seen;
 }
 
+// A container credentials endpoint on the loopback interface, as an
+// `AWS_CONTAINER_CREDENTIALS_FULL_URI` points at. Each fetch returns new keys
+// that expire after [lifetime].
+class _ContainerEndpoint {
+  final HttpServer _server;
+  final Duration lifetime;
+  final authorizations = <String?>[];
+
+  _ContainerEndpoint._(this._server, this.lifetime) {
+    _server.listen((rq) {
+      authorizations.add(rq.headers.value('authorization'));
+      rq.response
+        ..headers.contentType = ContentType.json
+        ..write(jsonEncode({
+          'AccessKeyId': 'AKIACONTAINER${authorizations.length}',
+          'SecretAccessKey': 'secret',
+          'Token': 'container-session-${authorizations.length}',
+          'Expiration': DateTime.now().toUtc().add(lifetime).toIso8601String(),
+        }))
+        ..close();
+    });
+  }
+
+  static Future<_ContainerEndpoint> start({required Duration lifetime}) async {
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    final endpoint = _ContainerEndpoint._(server, lifetime);
+    addTearDown(() => server.close(force: true));
+    return endpoint;
+  }
+
+  String get url => 'http://127.0.0.1:${_server.port}/v2/credentials';
+}
+
 void main() {
   test('falls through to the instance metadata service', () async {
     final seen = await _run('imds');
@@ -48,6 +84,7 @@ void main() {
     expect(seen['authorization']!.single, contains('Credential=AKIAIMDS/'));
     expect(seen['session-token'], ['imds-session']);
     expect(seen['error'], isNull);
+    expect(seen['metadata-client'], ['closed']);
   });
 
   test('prefers the environment over the instance metadata service', () async {
@@ -84,6 +121,49 @@ void main() {
     expect(seen['imds'], isNull);
   });
 
+  test('gets credentials from the container endpoint', () async {
+    final endpoint =
+        await _ContainerEndpoint.start(lifetime: const Duration(hours: 6));
+
+    final seen = await _run(
+      'network',
+      requests: 2,
+      environment: {
+        'AWS_CONTAINER_CREDENTIALS_FULL_URI': endpoint.url,
+        'AWS_CONTAINER_AUTHORIZATION_TOKEN': 'the-container-token',
+      },
+    );
+
+    expect(endpoint.authorizations, ['the-container-token'],
+        reason: 'the second request reuses the cached credentials');
+    expect(seen['authorization'], [
+      contains('Credential=AKIACONTAINER1/'),
+      contains('Credential=AKIACONTAINER1/'),
+    ]);
+    expect(
+        seen['session-token'], ['container-session-1', 'container-session-1']);
+    expect(seen['error'], isNull);
+  });
+
+  test('refreshes container credentials before they expire', () async {
+    // Inside the five-minute refresh window from the start.
+    final endpoint =
+        await _ContainerEndpoint.start(lifetime: const Duration(minutes: 2));
+
+    final seen = await _run(
+      'network',
+      requests: 2,
+      environment: {'AWS_CONTAINER_CREDENTIALS_FULL_URI': endpoint.url},
+    );
+
+    expect(endpoint.authorizations, hasLength(2));
+    expect(seen['authorization'], [
+      contains('Credential=AKIACONTAINER1/'),
+      contains('Credential=AKIACONTAINER2/'),
+    ]);
+    expect(seen['error'], isNull);
+  });
+
   test('reads the shared credentials file without a config file', () async {
     final home = Directory.systemTemp.createTempSync('aws_client_home_');
     addTearDown(() => home.deleteSync(recursive: true));
@@ -118,5 +198,8 @@ void main() {
     expect(seen['authorization'], isNull);
     // One bounded token PUT plus one bounded metadata GET.
     expect(int.parse(seen['elapsed-ms']!.single), lessThan(5000));
+    // Closing it cancels the connection attempts the timeouts gave up on,
+    // which would otherwise keep the process alive.
+    expect(seen['metadata-client'], ['closed']);
   });
 }
