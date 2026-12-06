@@ -123,7 +123,7 @@ void main() async {
   await api.putObject(
       bucket: 'my_bucket',
       key: 'my_file.png',
-      body: .stream(file.openRead(), length: file.lengthSync()));
+      body: AwsRequestBody.stream(file.openRead(), length: file.lengthSync()));
   final object = await api.getObject(bucket: 'my_bucket', key: 'my_file.png');
   await object.body!.pipe(File('my_file_copy.png').openWrite());
   api.close();
