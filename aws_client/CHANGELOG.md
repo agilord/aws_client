@@ -2,31 +2,25 @@
 
 ## 0.12.0
 
-- **Breaking:** S3 objects and other streaming bodies no longer have to fit
-  in memory.
-  - Uploads take an `AwsRequestBody`:
-    ```dart
-    // Bytes you already have
-    await s3.putObject(bucket: bucket, key: key, body: .bytes(bytes));
+- **Breaking:** streaming bodies, such as S3 objects, are streams instead of
+  `Uint8List`, so they no longer have to fit in memory:
+  ```dart
+  await s3.putObject(bucket: bucket, key: key, body: .bytes(bytes));
+  await s3.putObject(
+    bucket: bucket,
+    key: key,
+    body: .stream(file.openRead(), length: file.lengthSync()),
+  );
 
-    // A file, read as it is sent
-    await s3.putObject(
-      bucket: bucket,
-      key: key,
-      body: .stream(file.openRead(), length: file.lengthSync()),
-    );
-    ```
-    The length now comes from the body, so S3's `contentLength` parameter is
-    gone. A stream is sent once and not retried, since it can only be read
-    once. `.chunked(stream)` sends a stream of unknown length to the services
-    that accept one (Lex, MediaStore).
-  - Downloads return a `ByteStream`:
-    ```dart
-    final bytes = await object.body!.toBytes();
-    ```
-    Read it or cancel it: its connection stays open until you do.
-  - Glacier, Lambda and a few other services need the body's hash, so they
-    still read a stream into memory before sending it.
+  final object = await s3.getObject(bucket: bucket, key: key);
+  final bytes = await object.body!.toBytes();
+  ```
+- **Breaking:** S3's `putObject`, `uploadPart` and `writeGetObjectResponse` no
+  longer take `contentLength`: the body has it.
+- A `.stream` body is sent once, without retries.
+- `.chunked(stream)` sends a stream of unknown length, where the service
+  accepts one (Lex, MediaStore).
+- Read a downloaded body to the end, or cancel it, to free its connection.
 - Signing hashes a body once instead of twice.
 - **Breaking:** removed the dated service libraries such as
   `package:aws_client/s3_2006_03_01.dart`. Since 0.9.0 every service has a
