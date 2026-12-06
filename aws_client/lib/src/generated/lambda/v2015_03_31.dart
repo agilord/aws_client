@@ -22,7 +22,7 @@ import '../../shared/shared.dart'
 import 'v2015_03_31.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
     show
-        AwsBody,
+        AwsRequestBody,
         AwsClientCredentials,
         AwsException,
         GenericAwsException,
@@ -4352,7 +4352,7 @@ class Lambda {
   /// The JSON that you want to provide to your Lambda function as input.
   Future<InvokeAsyncResponse> invokeAsync({
     required String functionName,
-    required _s.AwsBody invokeArgs,
+    required _s.AwsRequestBody invokeArgs,
   }) async {
     final response = await _protocol.send(
       payload: invokeArgs,

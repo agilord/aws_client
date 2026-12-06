@@ -22,7 +22,7 @@ import '../../shared/shared.dart'
 import 'v2020_08_07.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
     show
-        AwsBody,
+        AwsRequestBody,
         AwsClientCredentials,
         AwsException,
         GenericAwsException,
@@ -552,7 +552,7 @@ class LexRuntimeV2 {
     required String localeId,
     required String requestContentType,
     required String sessionId,
-    _s.AwsBody? inputStream,
+    _s.AwsRequestBody? inputStream,
     String? requestAttributes,
     String? responseContentType,
     String? sessionState,

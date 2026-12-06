@@ -22,7 +22,7 @@ import '../../shared/shared.dart'
 import 'v2012_06_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
     show
-        AwsBody,
+        AwsRequestBody,
         AwsClientCredentials,
         AwsException,
         GenericAwsException,
@@ -2055,7 +2055,7 @@ class Glacier {
     required String accountId,
     required String vaultName,
     String? archiveDescription,
-    _s.AwsBody? body,
+    _s.AwsRequestBody? body,
     String? checksum,
   }) async {
     final headers = <String, String>{
@@ -2171,7 +2171,7 @@ class Glacier {
     required String accountId,
     required String uploadId,
     required String vaultName,
-    _s.AwsBody? body,
+    _s.AwsRequestBody? body,
     String? checksum,
     String? range,
   }) async {

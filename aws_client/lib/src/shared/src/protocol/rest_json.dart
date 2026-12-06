@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart';
 
 import '../credentials.dart';
-import 'aws_body.dart';
+import 'aws_request_body.dart';
 import 'default_credentials.dart';
 import 'endpoint.dart';
 import 'retry.dart';
@@ -81,7 +81,7 @@ class RestJsonProtocol {
     Endpoint? endpoint,
     String? hostPrefix,
   }) async {
-    if (payload is AwsBody) {
+    if (payload is AwsRequestBody) {
       payload = await payloadOf(payload,
           unsignedPayload: unsignedPayload, requiresLength: requiresLength);
     }
@@ -104,7 +104,7 @@ class RestJsonProtocol {
         if (payload is List<int>) {
           rq.bodyBytes = payload;
           rq.headers['content-type'] = 'application/octet-stream';
-        } else if (payload is AwsBody) {
+        } else if (payload is AwsRequestBody) {
           if (payload.length case final length?) {
             rq.headers['content-length'] = '$length';
           }
@@ -137,11 +137,12 @@ class RestJsonProtocol {
           credentials: credentials,
         );
       }
-      return payload is AwsBody ? withStreamedBody(rq, payload) : rq;
+      return payload is AwsRequestBody ? withStreamedBody(rq, payload) : rq;
     }
 
     return sendWithRetry(
-      options: payload is AwsBody ? RetryOptions.disabled() : _retryOptions,
+      options:
+          payload is AwsRequestBody ? RetryOptions.disabled() : _retryOptions,
       attempt: () async {
         final rs = await _client.send(await buildRequest());
 

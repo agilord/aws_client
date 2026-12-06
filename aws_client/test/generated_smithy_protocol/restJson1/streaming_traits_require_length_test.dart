@@ -30,7 +30,8 @@ void main() {
     );
 
     await service.streamingTraitsRequireLength(
-      blob: AwsBody.bytes(Uint8List.fromList('blobby blob blob'.codeUnits)),
+      blob: AwsRequestBody.bytes(
+          Uint8List.fromList('blobby blob blob'.codeUnits)),
       foo: "Foo",
     );
   });

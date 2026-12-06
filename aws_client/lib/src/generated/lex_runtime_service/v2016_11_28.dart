@@ -22,7 +22,7 @@ import '../../shared/shared.dart'
 import 'v2016_11_28.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
     show
-        AwsBody,
+        AwsRequestBody,
         AwsClientCredentials,
         AwsException,
         GenericAwsException,
@@ -424,7 +424,7 @@ class LexRuntime {
     required String botAlias,
     required String botName,
     required String contentType,
-    required _s.AwsBody inputStream,
+    required _s.AwsRequestBody inputStream,
     required String userId,
     String? accept,
     Object? activeContexts,

@@ -110,7 +110,7 @@ String buildParameters(Shape? shape, Member? member, Object? params,
     } else if (shape.type == 'blob' && params is String) {
       final bytes = "Uint8List.fromList('$params'.codeUnits)";
       return (member?.isStreamingBlob ?? false)
-          ? 'AwsBody.bytes($bytes)'
+          ? 'AwsRequestBody.bytes($bytes)'
           : bytes;
     } else if (shape.type == 'timestamp') {
       return 'DateTime.fromMillisecondsSinceEpoch($params * 1000)';

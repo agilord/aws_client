@@ -96,7 +96,7 @@ class Operation {
   @JsonKey(includeFromJson: false, includeToJson: false)
   bool payloadRequiresLength = false;
 
-  /// A streaming payload carries its own length (`AwsBody`): the input's
+  /// A streaming payload carries its own length (`AwsRequestBody`): the input's
   /// `Content-Length` member would say it twice, so it is dropped.
   void takeLengthFromBody() {
     final payload = _streamingInputPayload;

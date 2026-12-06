@@ -22,7 +22,7 @@ import '../../shared/shared.dart'
 import 'v2006_03_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
     show
-        AwsBody,
+        AwsRequestBody,
         AwsClientCredentials,
         AwsException,
         GenericAwsException,
@@ -16718,7 +16718,7 @@ class S3 {
     required String bucket,
     required String key,
     ObjectCannedACL? acl,
-    _s.AwsBody? body,
+    _s.AwsRequestBody? body,
     bool? bucketKeyEnabled,
     String? cacheControl,
     ChecksumAlgorithm? checksumAlgorithm,
@@ -17388,7 +17388,7 @@ class S3 {
   /// The version ID of the object to attach the annotation to.
   Future<PutObjectAnnotationOutput> putObjectAnnotation({
     required String annotationName,
-    required _s.AwsBody annotationPayload,
+    required _s.AwsRequestBody annotationPayload,
     required String bucket,
     required String key,
     ChecksumAlgorithm? checksumAlgorithm,
@@ -19790,7 +19790,7 @@ class S3 {
     required String key,
     required int partNumber,
     required String uploadId,
-    _s.AwsBody? body,
+    _s.AwsRequestBody? body,
     ChecksumAlgorithm? checksumAlgorithm,
     String? checksumCRC32,
     String? checksumCRC32C,
@@ -20874,7 +20874,7 @@ class S3 {
     required String requestRoute,
     required String requestToken,
     String? acceptRanges,
-    _s.AwsBody? body,
+    _s.AwsRequestBody? body,
     bool? bucketKeyEnabled,
     String? cacheControl,
     String? checksumCRC32,

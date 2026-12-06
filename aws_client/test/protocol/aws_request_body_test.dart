@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:aws_client/src/shared/src/credentials.dart';
-import 'package:aws_client/src/shared/src/protocol/aws_body.dart';
+import 'package:aws_client/src/shared/src/protocol/aws_request_body.dart';
 import 'package:aws_client/src/shared/src/protocol/endpoint.dart';
 import 'package:aws_client/src/shared/src/protocol/rest_json.dart';
 import 'package:aws_client/src/shared/src/protocol/rest_xml.dart';
@@ -27,7 +27,7 @@ void main() {
 
   Future<void> send(
     Client client,
-    AwsBody body, {
+    AwsRequestBody body, {
     bool unsignedPayload = true,
     bool requiresLength = true,
   }) =>
@@ -40,14 +40,15 @@ void main() {
         requiresLength: requiresLength,
       );
 
-  group('AwsBody.stream', () {
+  group('AwsRequestBody.stream', () {
     test('is signed UNSIGNED-PAYLOAD and read only as it is sent', () async {
       final source = _WatchedStream(body);
       final client = _RecordingClient(onSend: () {
         expect(source.listened, isFalse,
             reason: 'nothing reads the body before the client sends it');
       });
-      await send(client, AwsBody.stream(source.stream, length: body.length));
+      await send(
+          client, AwsRequestBody.stream(source.stream, length: body.length));
       final sent = client.requests.single;
       expect(sent.headers['x-amz-content-sha256'], 'UNSIGNED-PAYLOAD');
       expect(sent.contentLength, body.length);
@@ -57,7 +58,8 @@ void main() {
     test('is tried once, since it cannot be read again', () async {
       final client = _RecordingClient(status: 503);
       await expectLater(
-        send(client, AwsBody.stream(Stream.value(body), length: body.length)),
+        send(client,
+            AwsRequestBody.stream(Stream.value(body), length: body.length)),
         throwsA(anything),
       );
       expect(client.requests, hasLength(1));
@@ -75,7 +77,7 @@ void main() {
         method: 'POST',
         requestUri: '/-/vaults/v/archives',
         exceptionFnMap: {},
-        payload: AwsBody.stream(Stream.value(body), length: body.length),
+        payload: AwsRequestBody.stream(Stream.value(body), length: body.length),
       );
       final sent = client.requests.single;
       expect(sent.headers['x-amz-content-sha256'],
@@ -85,10 +87,10 @@ void main() {
     });
   });
 
-  group('AwsBody.chunked', () {
+  group('AwsRequestBody.chunked', () {
     test('is sent chunked where the service takes it', () async {
       final client = _RecordingClient();
-      await send(client, AwsBody.chunked(Stream.value(body)),
+      await send(client, AwsRequestBody.chunked(Stream.value(body)),
           requiresLength: false);
       final sent = client.requests.single;
       expect(sent.headers['x-amz-content-sha256'], 'UNSIGNED-PAYLOAD');
@@ -100,16 +102,17 @@ void main() {
         () async {
       final client = _RecordingClient();
       await expectLater(
-        send(client, AwsBody.chunked(Stream.value(body))),
+        send(client, AwsRequestBody.chunked(Stream.value(body))),
         throwsArgumentError,
       );
       expect(client.requests, isEmpty);
     });
   });
 
-  test('AwsBody.bytes is hashed, and tried again', () async {
+  test('AwsRequestBody.bytes is hashed, and tried again', () async {
     final client = _RecordingClient(status: 503);
-    await expectLater(send(client, AwsBody.bytes(body)), throwsA(anything));
+    await expectLater(
+        send(client, AwsRequestBody.bytes(body)), throwsA(anything));
     expect(client.requests, hasLength(3));
     expect(client.requests.first.headers['x-amz-content-sha256'],
         sha256.convert(body).toString());
@@ -131,7 +134,7 @@ void main() {
       method: 'PUT',
       requestUri: '/path',
       exceptionFnMap: {},
-      payload: AwsBody.chunked(source.stream),
+      payload: AwsRequestBody.chunked(source.stream),
       unsignedPayload: true,
     );
     final sent = client.requests.single;

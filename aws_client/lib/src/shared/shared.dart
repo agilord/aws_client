@@ -5,7 +5,7 @@ export 'package:xml/xml.dart'
 
 export 'src/credentials.dart';
 export 'src/model/shape.dart';
-export 'src/protocol/aws_body.dart' show AwsBody;
+export 'src/protocol/aws_request_body.dart' show AwsRequestBody;
 export 'src/protocol/ec2.dart';
 export 'src/protocol/endpoint.dart'
     show

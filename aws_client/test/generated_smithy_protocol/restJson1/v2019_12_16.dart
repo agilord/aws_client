@@ -21,7 +21,7 @@ import 'package:aws_client/src/shared/shared.dart'
 
 export 'package:aws_client/src/shared/shared.dart'
     show
-        AwsBody,
+        AwsRequestBody,
         AwsClientCredentials,
         AwsException,
         GenericAwsException,
@@ -1990,7 +1990,7 @@ class RestJsonProtocol {
   /// this example, no JSON document is synthesized because the payload is not a
   /// structure or a union type.
   Future<StreamingTraitsInputOutput> streamingTraits({
-    _s.AwsBody? blob,
+    _s.AwsRequestBody? blob,
     String? foo,
   }) async {
     final headers = <String, String>{
@@ -2013,7 +2013,7 @@ class RestJsonProtocol {
   /// length in the request body. In this example, no JSON document is
   /// synthesized because the payload is not a structure or a union type.
   Future<void> streamingTraitsRequireLength({
-    _s.AwsBody? blob,
+    _s.AwsRequestBody? blob,
     String? foo,
   }) async {
     final headers = <String, String>{
@@ -2033,7 +2033,7 @@ class RestJsonProtocol {
   /// body. This examples uses a `@mediaType` trait on the payload to force a
   /// custom content-type to be serialized.
   Future<StreamingTraitsWithMediaTypeInputOutput> streamingTraitsWithMediaType({
-    _s.AwsBody? blob,
+    _s.AwsRequestBody? blob,
     String? foo,
   }) async {
     final headers = <String, String>{

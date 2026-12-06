@@ -22,7 +22,7 @@ import '../../shared/shared.dart'
 import 'v2022_11_28.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
     show
-        AwsBody,
+        AwsRequestBody,
         AwsClientCredentials,
         AwsException,
         GenericAwsException,
@@ -3724,7 +3724,7 @@ class Omics {
   Future<UploadReadSetPartResponse> uploadReadSetPart({
     required int partNumber,
     required ReadSetPartSource partSource,
-    required _s.AwsBody payload,
+    required _s.AwsRequestBody payload,
     required String sequenceStoreId,
     required String uploadId,
   }) async {

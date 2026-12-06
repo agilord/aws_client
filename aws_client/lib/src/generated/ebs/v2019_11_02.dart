@@ -22,7 +22,7 @@ import '../../shared/shared.dart'
 import 'v2019_11_02.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
     show
-        AwsBody,
+        AwsRequestBody,
         AwsClientCredentials,
         AwsException,
         GenericAwsException,
@@ -493,7 +493,7 @@ class Ebs {
   /// Parameter [progress] :
   /// The progress of the write process, as a percentage.
   Future<PutSnapshotBlockResponse> putSnapshotBlock({
-    required _s.AwsBody blockData,
+    required _s.AwsRequestBody blockData,
     required int blockIndex,
     required String checksum,
     required ChecksumAlgorithm checksumAlgorithm,

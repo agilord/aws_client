@@ -27,7 +27,7 @@ void main() {
       s3.putObject(
         bucket: bucket,
         key: key,
-        body: AwsBody.bytes(utf8.encode(body)),
+        body: AwsRequestBody.bytes(utf8.encode(body)),
         contentType: contentType,
       );
 
@@ -56,7 +56,7 @@ void main() {
     await s3.putObject(
       bucket: bucket,
       key: 'streamed.bin',
-      body: AwsBody.stream(
+      body: AwsRequestBody.stream(
         Stream.fromIterable(chunks).map((c) {
           read += c.length;
           return c;
@@ -90,7 +90,7 @@ void main() {
     await s3.putObject(
       bucket: bucket,
       key: 'tagged.txt',
-      body: AwsBody.bytes(utf8.encode('payload')),
+      body: AwsRequestBody.bytes(utf8.encode('payload')),
       metadata: {'project': 'aws-client'},
     );
 
@@ -133,14 +133,14 @@ void main() {
       key: key,
       uploadId: uploadId,
       partNumber: 1,
-      body: AwsBody.stream(Stream.value(part1), length: part1.length),
+      body: AwsRequestBody.stream(Stream.value(part1), length: part1.length),
     );
     final partTwo = await s3.uploadPart(
       bucket: bucket,
       key: key,
       uploadId: uploadId,
       partNumber: 2,
-      body: AwsBody.bytes(part2),
+      body: AwsRequestBody.bytes(part2),
     );
 
     await s3.completeMultipartUpload(
@@ -254,7 +254,7 @@ void main() {
     await s3.putObject(
       bucket: bucket,
       key: 'cold.txt',
-      body: AwsBody.bytes(utf8.encode('archive me')),
+      body: AwsRequestBody.bytes(utf8.encode('archive me')),
       storageClass: StorageClass.standardIa,
     );
 

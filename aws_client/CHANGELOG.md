@@ -4,22 +4,23 @@
 
 - **Breaking:** S3 objects and other streaming bodies no longer have to fit
   in memory.
-  - Uploads take an `AwsBody`:
+  - Uploads take an `AwsRequestBody`, written here with Dart 3.10's dot
+    shorthands (`AwsRequestBody.bytes(bytes)` before 3.10):
     ```dart
     // Bytes you already have
-    await s3.putObject(bucket: bucket, key: key, body: AwsBody.bytes(bytes));
+    await s3.putObject(bucket: bucket, key: key, body: .bytes(bytes));
 
     // A file, read as it is sent
     await s3.putObject(
       bucket: bucket,
       key: key,
-      body: AwsBody.stream(file.openRead(), length: file.lengthSync()),
+      body: .stream(file.openRead(), length: file.lengthSync()),
     );
     ```
     The length now comes from the body, so S3's `contentLength` parameter is
     gone. A stream is sent once and not retried, since it can only be read
-    once. `AwsBody.chunked(stream)` sends a stream of unknown length to the
-    services that accept one (Lex, MediaStore).
+    once. `.chunked(stream)` sends a stream of unknown length to the services
+    that accept one (Lex, MediaStore).
   - Downloads return a `ByteStream`:
     ```dart
     final bytes = await object.body!.toBytes();

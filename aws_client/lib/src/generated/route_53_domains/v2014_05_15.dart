@@ -22,7 +22,7 @@ import '../../shared/shared.dart'
 import 'v2014_05_15.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
     show
-        AwsBody,
+        AwsRequestBody,
         AwsClientCredentials,
         AwsException,
         GenericAwsException,

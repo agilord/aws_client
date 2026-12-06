@@ -21,7 +21,7 @@ import 'package:aws_client/src/shared/shared.dart'
 
 export 'package:aws_client/src/shared/shared.dart'
     show
-        AwsBody,
+        AwsRequestBody,
         AwsClientCredentials,
         AwsException,
         GenericAwsException,

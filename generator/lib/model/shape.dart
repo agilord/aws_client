@@ -298,14 +298,15 @@ class Member {
       (streaming || (shapeClass?.streaming ?? false));
 
   /// Its type as an operation's parameter: always sent, never read.
-  String get parameterDartType => isStreamingBlob ? '_s.AwsBody' : dartType;
+  String get parameterDartType =>
+      isStreamingBlob ? '_s.AwsRequestBody' : dartType;
 
   String get dartType {
     final dartType = shape;
     final type = shapeClass?.type;
 
     if (isStreamingBlob) {
-      return api.isOutput(parent) ? '_s.ByteStream' : '_s.AwsBody';
+      return api.isOutput(parent) ? '_s.ByteStream' : '_s.AwsRequestBody';
     }
 
     if (jsonvalue || shapeClass?.member?.jsonvalue == true) {

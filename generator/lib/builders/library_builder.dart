@@ -59,7 +59,7 @@ import '$sharedLibraryPath/shared.dart'
     buf.writeln("import '${api.fileBasename}.endpoints.dart' as _endpoints;");
   }
   buf.writeln("export '$sharedLibraryPath/shared.dart' "
-      'show AwsBody, AwsClientCredentials, AwsException, GenericAwsException, '
+      'show AwsRequestBody, AwsClientCredentials, AwsException, GenericAwsException, '
       'RetryOptions;\n');
 
   final body = StringBuffer()

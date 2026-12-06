@@ -22,7 +22,7 @@ import '../../shared/shared.dart'
 import 'v2018_09_22.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
     show
-        AwsBody,
+        AwsRequestBody,
         AwsClientCredentials,
         AwsException,
         GenericAwsException,
@@ -3158,7 +3158,7 @@ class Codeartifact {
   ///
   /// Valid values: <code>unfinished</code>
   Future<PublishPackageVersionResult> publishPackageVersion({
-    required _s.AwsBody assetContent,
+    required _s.AwsRequestBody assetContent,
     required String assetName,
     required String assetSHA256,
     required String domain,

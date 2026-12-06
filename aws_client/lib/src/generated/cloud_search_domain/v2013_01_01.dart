@@ -22,7 +22,7 @@ import '../../shared/shared.dart'
 import 'v2013_01_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
     show
-        AwsBody,
+        AwsRequestBody,
         AwsClientCredentials,
         AwsException,
         GenericAwsException,
@@ -617,7 +617,7 @@ class CloudSearchDomain {
   /// A batch of documents formatted in JSON or HTML.
   Future<UploadDocumentsResponse> uploadDocuments({
     required ContentType contentType,
-    required _s.AwsBody documents,
+    required _s.AwsRequestBody documents,
   }) async {
     final headers = <String, String>{
       'Content-Type': contentType.value,

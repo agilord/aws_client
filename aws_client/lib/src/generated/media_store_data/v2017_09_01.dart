@@ -22,7 +22,7 @@ import '../../shared/shared.dart'
 import 'v2017_09_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
     show
-        AwsBody,
+        AwsRequestBody,
         AwsClientCredentials,
         AwsException,
         GenericAwsException,
@@ -327,7 +327,7 @@ class MediaStoreData {
   /// To use this header, you must also set the HTTP
   /// <code>Transfer-Encoding</code> header to <code>chunked</code>.
   Future<PutObjectResponse> putObject({
-    required _s.AwsBody body,
+    required _s.AwsRequestBody body,
     required String path,
     String? cacheControl,
     String? contentType,

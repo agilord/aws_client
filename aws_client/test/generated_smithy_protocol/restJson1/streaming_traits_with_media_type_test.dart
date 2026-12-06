@@ -29,7 +29,8 @@ void main() {
     );
 
     await service.streamingTraitsWithMediaType(
-      blob: AwsBody.bytes(Uint8List.fromList('blobby blob blob'.codeUnits)),
+      blob: AwsRequestBody.bytes(
+          Uint8List.fromList('blobby blob blob'.codeUnits)),
       foo: "Foo",
     );
   }, skip: r'''Auto-recorded: Suite 2 vector fails today''');
