@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.1
+
+- S3 calls on a bucket itself (`listObjectsV2`, `listMultipartUploads`,
+  `createBucket`, `deleteBucket`…) were refused with `SignatureDoesNotMatch`.
+
 ## 0.11.0
 
 - **Behavior change:** requests are now retried automatically on throttling
