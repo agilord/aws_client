@@ -78,6 +78,8 @@ class RestXmlServiceBuilder extends ServiceBuilder {
       if (shapeClass?.hasQueryMembers ?? false) 'queryParams: \$query,',
       if (shapeClass?.hasHeaderMembers ?? false) 'headers: headers,',
       if (payloadArg != null) 'payload: $payloadArg,',
+      if (operation.takesUnsignedPayload) 'unsignedPayload: true,',
+      if (operation.payloadRequiresLength) 'requiresLength: true,',
       if (buildOperationEndpoint(api, operation) case final ep?) ep,
       if (buildHostPrefix(operation) case final hp?) hp,
       'exceptionFnMap: _exceptionFns,',
@@ -122,7 +124,9 @@ class RestXmlServiceBuilder extends ServiceBuilder {
       if (isInlineExtraction) {
         outputShape!.excludeFactoryMethod = true;
         buf.writeln('(');
-        if (isBlobPayload) {
+        if (isBlobPayload && payloadMember!.isStreamingBlob) {
+          buf.writeln('${payloadMember.fieldName}: \$result.stream,');
+        } else if (isBlobPayload) {
           buf.writeln(
               '${payloadMember!.fieldName}: await \$result.stream.toBytes(),');
         } else if (isStringPayload) {

@@ -612,7 +612,7 @@ class CloudSearchDomain {
   /// A batch of documents formatted in JSON or HTML.
   Future<UploadDocumentsResponse> uploadDocuments({
     required ContentType contentType,
-    required Uint8List documents,
+    required Stream<List<int>> documents,
   }) async {
     final headers = <String, String>{
       'Content-Type': contentType.value,

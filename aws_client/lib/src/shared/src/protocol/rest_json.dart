@@ -8,6 +8,7 @@ import 'endpoint.dart';
 import 'retry.dart';
 import 'shared.dart';
 import 'sign.dart';
+import 'streamed_body.dart';
 
 class RestJsonProtocol {
   final Client _client;
@@ -75,9 +76,16 @@ class RestJsonProtocol {
     Map<String, List<String>>? queryParams,
     Map<String, String>? headers,
     dynamic payload,
+    bool unsignedPayload = false,
+    bool requiresLength = false,
     Endpoint? endpoint,
     String? hostPrefix,
   }) async {
+    if (payload is Stream<List<int>> &&
+        !sendsAsRead(payload, headers,
+            unsignedPayload: unsignedPayload, requiresLength: requiresLength)) {
+      payload = await ByteStream(payload).toBytes();
+    }
     final ep = endpoint ?? _endpoint;
     var uri = Uri.parse('${ep.url}$requestUri');
     uri = applyHostPrefix(uri, hostPrefix, disabled: _disableHostPrefix);
@@ -88,7 +96,7 @@ class RestJsonProtocol {
 
     // Rebuilt and re-signed on every attempt so retries carry a fresh
     // timestamp and signature.
-    Future<Request> buildRequest() async {
+    Future<BaseRequest> buildRequest() async {
       final rq = Request(
         method,
         uri,
@@ -97,6 +105,9 @@ class RestJsonProtocol {
         if (payload is List<int>) {
           rq.bodyBytes = payload;
           rq.headers['content-type'] = 'application/octet-stream';
+        } else if (payload is Stream<List<int>>) {
+          rq.headers['content-type'] = 'application/octet-stream';
+          rq.headers['x-amz-content-sha256'] = unsignedPayloadHash;
         } else if (payload is String) {
           rq.body = payload;
           rq.headers['content-type'] = 'text/plain';
@@ -124,11 +135,13 @@ class RestJsonProtocol {
           credentials: credentials,
         );
       }
-      return rq;
+      return payload is Stream<List<int>> ? withStreamedBody(rq, payload) : rq;
     }
 
     return sendWithRetry(
-      options: _retryOptions,
+      options: payload is Stream<List<int>>
+          ? RetryOptions.disabled()
+          : _retryOptions,
       attempt: () async {
         final rs = await _client.send(await buildRequest());
 
@@ -149,6 +162,8 @@ class RestJsonProtocol {
     Map<String, List<String>>? queryParams,
     Map<String, String>? headers,
     dynamic payload,
+    bool unsignedPayload = false,
+    bool requiresLength = false,
     bool isRawPayload = false,
     Endpoint? endpoint,
     String? hostPrefix,
@@ -161,6 +176,8 @@ class RestJsonProtocol {
       queryParams: queryParams,
       headers: headers,
       payload: payload,
+      unsignedPayload: unsignedPayload,
+      requiresLength: requiresLength,
       endpoint: endpoint,
       hostPrefix: hostPrefix,
     );

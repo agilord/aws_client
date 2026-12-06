@@ -428,7 +428,7 @@ class SageMakerGeospatial {
       exceptionFnMap: _exceptionFns,
     );
     return GetTileOutput(
-      binaryFile: await response.stream.toBytes(),
+      binaryFile: response.stream,
     );
   }
 
@@ -1167,7 +1167,7 @@ class ExportEarthObservationJobOutput {
 /// @nodoc
 class GetTileOutput {
   /// The output binary file.
-  final Uint8List? binaryFile;
+  final Stream<List<int>>? binaryFile;
 
   GetTileOutput({
     this.binaryFile,
@@ -1175,9 +1175,7 @@ class GetTileOutput {
 
   Map<String, dynamic> toJson() {
     final binaryFile = this.binaryFile;
-    return {
-      if (binaryFile != null) 'BinaryFile': base64Encode(binaryFile),
-    };
+    return {};
   }
 }
 

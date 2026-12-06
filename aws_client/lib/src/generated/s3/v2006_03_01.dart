@@ -8927,7 +8927,7 @@ class S3 {
       exceptionFnMap: _exceptionFns,
     );
     return GetObjectOutput(
-      body: await $result.stream.toBytes(),
+      body: $result.stream,
       acceptRanges:
           _s.extractHeaderStringValue($result.headers, 'accept-ranges'),
       bucketKeyEnabled: _s.extractHeaderBoolValue(
@@ -9226,7 +9226,7 @@ class S3 {
       exceptionFnMap: _exceptionFns,
     );
     return GetObjectAnnotationOutput(
-      annotationPayload: await $result.stream.toBytes(),
+      annotationPayload: $result.stream,
       checksumCRC32:
           _s.extractHeaderStringValue($result.headers, 'x-amz-checksum-crc32'),
       checksumCRC32C:
@@ -10082,7 +10082,7 @@ class S3 {
       exceptionFnMap: _exceptionFns,
     );
     return GetObjectTorrentOutput(
-      body: await $result.stream.toBytes(),
+      body: $result.stream,
       requestCharged: _s
           .extractHeaderStringValue($result.headers, 'x-amz-request-charged')
           ?.let(RequestCharged.fromString),
@@ -16718,7 +16718,7 @@ class S3 {
     required String bucket,
     required String key,
     ObjectCannedACL? acl,
-    Uint8List? body,
+    Stream<List<int>>? body,
     bool? bucketKeyEnabled,
     String? cacheControl,
     ChecksumAlgorithm? checksumAlgorithm,
@@ -16846,6 +16846,8 @@ class S3 {
           '/${key.split('/').map(Uri.encodeComponent).join('/')}?x-id=PutObject',
       headers: headers,
       payload: body,
+      unsignedPayload: true,
+      requiresLength: true,
       endpoint: _resolveEndpoint(
         bucket: bucket,
         key: key,
@@ -17388,7 +17390,7 @@ class S3 {
   /// The version ID of the object to attach the annotation to.
   Future<PutObjectAnnotationOutput> putObjectAnnotation({
     required String annotationName,
-    required Uint8List annotationPayload,
+    required Stream<List<int>> annotationPayload,
     required String bucket,
     required String key,
     ChecksumAlgorithm? checksumAlgorithm,
@@ -17447,6 +17449,7 @@ class S3 {
       queryParams: $query,
       headers: headers,
       payload: annotationPayload,
+      unsignedPayload: true,
       endpoint: _resolveEndpoint(
         bucket: bucket,
         key: key,
@@ -19793,7 +19796,7 @@ class S3 {
     required String key,
     required int partNumber,
     required String uploadId,
-    Uint8List? body,
+    Stream<List<int>>? body,
     ChecksumAlgorithm? checksumAlgorithm,
     String? checksumCRC32,
     String? checksumCRC32C,
@@ -19859,6 +19862,8 @@ class S3 {
       queryParams: $query,
       headers: headers,
       payload: body,
+      unsignedPayload: true,
+      requiresLength: true,
       endpoint: _resolveEndpoint(
         bucket: bucket,
         key: key,
@@ -20880,7 +20885,7 @@ class S3 {
     required String requestRoute,
     required String requestToken,
     String? acceptRanges,
-    Uint8List? body,
+    Stream<List<int>>? body,
     bool? bucketKeyEnabled,
     String? cacheControl,
     String? checksumCRC32,
@@ -21022,6 +21027,8 @@ class S3 {
       requestUri: '/WriteGetObjectResponse',
       headers: headers,
       payload: body,
+      unsignedPayload: true,
+      requiresLength: true,
       endpoint: _resolveEndpoint(
         useObjectLambdaEndpoint: true,
       ),
@@ -22294,7 +22301,7 @@ class GetObjectOutput {
   final String? acceptRanges;
 
   /// Object data.
-  final Uint8List? body;
+  final Stream<List<int>>? body;
 
   /// Indicates whether the object uses an S3 Bucket Key for server-side
   /// encryption with Key Management Service (KMS) keys (SSE-KMS).
@@ -22651,9 +22658,7 @@ class GetObjectOutput {
     final tagCount = this.tagCount;
     final versionId = this.versionId;
     final websiteRedirectLocation = this.websiteRedirectLocation;
-    return {
-      if (body != null) 'Body': base64Encode(body),
-    };
+    return {};
   }
 }
 
@@ -22686,7 +22691,7 @@ class GetObjectAclOutput {
 /// @nodoc
 class GetObjectAnnotationOutput {
   /// The annotation payload.
-  final Uint8List? annotationPayload;
+  final Stream<List<int>>? annotationPayload;
 
   /// The CRC32 checksum of the annotation payload.
   final String? checksumCRC32;
@@ -22784,10 +22789,7 @@ class GetObjectAnnotationOutput {
     final replicationStatus = this.replicationStatus;
     final requestCharged = this.requestCharged;
     final serverSideEncryption = this.serverSideEncryption;
-    return {
-      if (annotationPayload != null)
-        'AnnotationPayload': base64Encode(annotationPayload),
-    };
+    return {};
   }
 }
 
@@ -22950,7 +22952,7 @@ class GetObjectTaggingOutput {
 /// @nodoc
 class GetObjectTorrentOutput {
   /// A Bencoded dictionary as defined by the BitTorrent specification
-  final Uint8List? body;
+  final Stream<List<int>>? body;
   final RequestCharged? requestCharged;
 
   GetObjectTorrentOutput({
@@ -22961,9 +22963,7 @@ class GetObjectTorrentOutput {
   Map<String, dynamic> toJson() {
     final body = this.body;
     final requestCharged = this.requestCharged;
-    return {
-      if (body != null) 'Body': base64Encode(body),
-    };
+    return {};
   }
 }
 

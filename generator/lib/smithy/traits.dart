@@ -29,6 +29,8 @@ class TraitIds {
   static const range = 'smithy.api#range';
   static const pattern = 'smithy.api#pattern';
   static const mediaType = 'smithy.api#mediaType';
+  static const streaming = 'smithy.api#streaming';
+  static const requiresLength = 'smithy.api#requiresLength';
   static const error = 'smithy.api#error';
   static const httpError = 'smithy.api#httpError';
   static const jsonName = 'smithy.api#jsonName';

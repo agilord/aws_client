@@ -283,9 +283,17 @@ class Member {
     }
   }
 
+  /// A blob read or written as a stream: the payload of an operation whose
+  /// body may be larger than is worth holding at once (an S3 object).
+  bool get isStreamingBlob =>
+      shapeClass?.type == 'blob' &&
+      (streaming || (shapeClass?.streaming ?? false));
+
   String get dartType {
     final dartType = shape;
     final type = shapeClass?.type;
+
+    if (isStreamingBlob) return 'Stream<List<int>>';
 
     if (jsonvalue || shapeClass?.member?.jsonvalue == true) {
       if (shapeClass?.type == 'list') {

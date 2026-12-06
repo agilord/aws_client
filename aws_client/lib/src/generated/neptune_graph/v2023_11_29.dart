@@ -228,7 +228,7 @@ class NeptuneGraph {
       exceptionFnMap: _exceptionFns,
     );
     return ExecuteQueryOutput(
-      payload: await response.stream.toBytes(),
+      payload: response.stream,
     );
   }
 
@@ -1701,7 +1701,7 @@ class NeptuneGraph {
 /// @nodoc
 class ExecuteQueryOutput {
   /// The query results.
-  final Uint8List payload;
+  final Stream<List<int>> payload;
 
   ExecuteQueryOutput({
     required this.payload,
@@ -1709,9 +1709,7 @@ class ExecuteQueryOutput {
 
   Map<String, dynamic> toJson() {
     final payload = this.payload;
-    return {
-      'payload': base64Encode(payload),
-    };
+    return {};
   }
 }
 

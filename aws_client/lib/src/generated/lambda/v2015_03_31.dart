@@ -4347,7 +4347,7 @@ class Lambda {
   /// The JSON that you want to provide to your Lambda function as input.
   Future<InvokeAsyncResponse> invokeAsync({
     required String functionName,
-    required Uint8List invokeArgs,
+    required Stream<List<int>> invokeArgs,
   }) async {
     final response = await _protocol.send(
       payload: invokeArgs,

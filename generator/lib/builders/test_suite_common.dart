@@ -5,6 +5,14 @@ import 'library_builder.dart';
 
 void visitExpect(StringBuffer code, String memberTrail, Shape shape,
     Member? member, Object? results) {
+  if (member != null && member.isStreamingBlob) {
+    final read =
+        'await ByteStream(${_removeTrailingMark(memberTrail)}!).toBytes()';
+    code.writeln(results == null || results == ''
+        ? 'expect($read, isEmpty);'
+        : "expect($read, utf8.encode('$results'));");
+    return;
+  }
   if (results == null) {
     code.writeln('expect(${_removeTrailingMark(memberTrail)}, isNull);');
     return;
@@ -101,7 +109,8 @@ String buildParameters(Shape? shape, Member? member, Object? params,
       if (params is String && params.isEmpty) return 'null';
       return '${shape.className}.${toEnumerationFieldName('$params')}';
     } else if (shape.type == 'blob' && params is String) {
-      return "Uint8List.fromList('$params'.codeUnits)";
+      final bytes = "Uint8List.fromList('$params'.codeUnits)";
+      return (member?.isStreamingBlob ?? false) ? 'Stream.value($bytes)' : bytes;
     } else if (shape.type == 'timestamp') {
       return 'DateTime.fromMillisecondsSinceEpoch($params * 1000)';
     } else if (_specialFloatLiteral(shape, params) case final literal?) {

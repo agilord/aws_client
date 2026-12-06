@@ -1977,7 +1977,7 @@ class Codeartifact {
       exceptionFnMap: _exceptionFns,
     );
     return GetPackageVersionAssetResult(
-      asset: await response.stream.toBytes(),
+      asset: response.stream,
       assetName: _s.extractHeaderStringValue(response.headers, 'X-AssetName'),
       packageVersion:
           _s.extractHeaderStringValue(response.headers, 'X-PackageVersion'),
@@ -3153,7 +3153,7 @@ class Codeartifact {
   ///
   /// Valid values: <code>unfinished</code>
   Future<PublishPackageVersionResult> publishPackageVersion({
-    required Uint8List assetContent,
+    required Stream<List<int>> assetContent,
     required String assetName,
     required String assetSHA256,
     required String domain,
@@ -4460,7 +4460,7 @@ class GetDomainPermissionsPolicyResult {
 /// @nodoc
 class GetPackageVersionAssetResult {
   /// The binary file, or asset, that is downloaded.
-  final Uint8List? asset;
+  final Stream<List<int>>? asset;
 
   /// The name of the asset that is downloaded.
   final String? assetName;
@@ -4484,9 +4484,7 @@ class GetPackageVersionAssetResult {
     final assetName = this.assetName;
     final packageVersion = this.packageVersion;
     final packageVersionRevision = this.packageVersionRevision;
-    return {
-      if (asset != null) 'asset': base64Encode(asset),
-    };
+    return {};
   }
 }
 

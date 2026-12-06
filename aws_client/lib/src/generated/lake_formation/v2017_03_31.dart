@@ -1565,7 +1565,7 @@ class LakeFormation {
       exceptionFnMap: _exceptionFns,
     );
     return GetWorkUnitResultsResponse(
-      resultStream: await response.stream.toBytes(),
+      resultStream: response.stream,
     );
   }
 
@@ -3843,7 +3843,7 @@ class GetTemporaryGlueTableCredentialsResponse {
 class GetWorkUnitResultsResponse {
   /// Rows returned from the <code>GetWorkUnitResults</code> operation as a stream
   /// of Apache Arrow v1.0 messages.
-  final Uint8List? resultStream;
+  final Stream<List<int>>? resultStream;
 
   GetWorkUnitResultsResponse({
     this.resultStream,
@@ -3851,9 +3851,7 @@ class GetWorkUnitResultsResponse {
 
   Map<String, dynamic> toJson() {
     final resultStream = this.resultStream;
-    return {
-      if (resultStream != null) 'ResultStream': base64Encode(resultStream),
-    };
+    return {};
   }
 }
 

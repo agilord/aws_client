@@ -961,7 +961,7 @@ class Glacier {
       exceptionFnMap: _exceptionFns,
     );
     return GetJobOutputOutput(
-      body: await response.stream.toBytes(),
+      body: response.stream,
       acceptRanges:
           _s.extractHeaderStringValue(response.headers, 'Accept-Ranges'),
       archiveDescription: _s.extractHeaderStringValue(
@@ -2050,7 +2050,7 @@ class Glacier {
     required String accountId,
     required String vaultName,
     String? archiveDescription,
-    Uint8List? body,
+    Stream<List<int>>? body,
     String? checksum,
   }) async {
     final headers = <String, String>{
@@ -2166,7 +2166,7 @@ class Glacier {
     required String accountId,
     required String uploadId,
     required String vaultName,
-    Uint8List? body,
+    Stream<List<int>>? body,
     String? checksum,
     String? range,
   }) async {
@@ -2575,7 +2575,7 @@ class GetJobOutputOutput {
   final String? archiveDescription;
 
   /// The job data, either archive data or inventory data.
-  final Uint8List? body;
+  final Stream<List<int>>? body;
 
   /// The checksum of the data in the response. This header is returned only when
   /// retrieving the output for an archive retrieval job. Furthermore, this header
@@ -2636,9 +2636,7 @@ class GetJobOutputOutput {
     final contentRange = this.contentRange;
     final contentType = this.contentType;
     final status = this.status;
-    return {
-      if (body != null) 'body': base64Encode(body),
-    };
+    return {};
   }
 }
 

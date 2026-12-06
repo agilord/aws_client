@@ -1373,7 +1373,7 @@ class Omics {
       exceptionFnMap: _exceptionFns,
     );
     return GetReferenceResponse(
-      payload: await response.stream.toBytes(),
+      payload: response.stream,
     );
   }
 
@@ -3719,7 +3719,7 @@ class Omics {
   Future<UploadReadSetPartResponse> uploadReadSetPart({
     required int partNumber,
     required ReadSetPartSource partSource,
-    required Uint8List payload,
+    required Stream<List<int>> payload,
     required String sequenceStoreId,
     required String uploadId,
   }) async {
@@ -3732,6 +3732,8 @@ class Omics {
       method: 'PUT',
       requestUri:
           '/sequencestore/${Uri.encodeComponent(sequenceStoreId)}/upload/${Uri.encodeComponent(uploadId)}/part',
+      unsignedPayload: true,
+      requiresLength: true,
       queryParams: $query,
       hostPrefix: 'storage-',
       exceptionFnMap: _exceptionFns,
@@ -3861,7 +3863,7 @@ class Omics {
       exceptionFnMap: _exceptionFns,
     );
     return GetReadSetResponse(
-      payload: await response.stream.toBytes(),
+      payload: response.stream,
     );
   }
 
@@ -7092,7 +7094,7 @@ class ListReferencesResponse {
 /// @nodoc
 class GetReferenceResponse {
   /// The reference file payload.
-  final Uint8List? payload;
+  final Stream<List<int>>? payload;
 
   GetReferenceResponse({
     this.payload,
@@ -7100,9 +7102,7 @@ class GetReferenceResponse {
 
   Map<String, dynamic> toJson() {
     final payload = this.payload;
-    return {
-      if (payload != null) 'payload': base64Encode(payload),
-    };
+    return {};
   }
 }
 
@@ -9609,7 +9609,7 @@ class ListReadSetsResponse {
 /// @nodoc
 class GetReadSetResponse {
   /// The read set file payload.
-  final Uint8List? payload;
+  final Stream<List<int>>? payload;
 
   GetReadSetResponse({
     this.payload,
@@ -9617,9 +9617,7 @@ class GetReadSetResponse {
 
   Map<String, dynamic> toJson() {
     final payload = this.payload;
-    return {
-      if (payload != null) 'payload': base64Encode(payload),
-    };
+    return {};
   }
 }
 

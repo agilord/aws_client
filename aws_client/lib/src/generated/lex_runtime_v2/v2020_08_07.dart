@@ -245,7 +245,7 @@ class LexRuntimeV2 {
       exceptionFnMap: _exceptionFns,
     );
     return PutSessionResponse(
-      audioStream: await response.stream.toBytes(),
+      audioStream: response.stream,
       contentType:
           _s.extractHeaderStringValue(response.headers, 'Content-Type'),
       messages:
@@ -547,7 +547,7 @@ class LexRuntimeV2 {
     required String localeId,
     required String requestContentType,
     required String sessionId,
-    Uint8List? inputStream,
+    Stream<List<int>>? inputStream,
     String? requestAttributes,
     String? responseContentType,
     String? sessionState,
@@ -566,11 +566,12 @@ class LexRuntimeV2 {
       method: 'POST',
       requestUri:
           '/bots/${Uri.encodeComponent(botId)}/botAliases/${Uri.encodeComponent(botAliasId)}/botLocales/${Uri.encodeComponent(localeId)}/sessions/${Uri.encodeComponent(sessionId)}/utterance',
+      unsignedPayload: true,
       headers: headers,
       exceptionFnMap: _exceptionFns,
     );
     return RecognizeUtteranceResponse(
-      audioStream: await response.stream.toBytes(),
+      audioStream: response.stream,
       contentType:
           _s.extractHeaderStringValue(response.headers, 'Content-Type'),
       inputMode:
@@ -965,7 +966,7 @@ class GetSessionResponse {
 class PutSessionResponse {
   /// If the requested content type was audio, the audio version of the message to
   /// convey to the user.
-  final Uint8List? audioStream;
+  final Stream<List<int>>? audioStream;
 
   /// The type of response. Same as the type specified in the
   /// <code>responseContentType</code> field in the request.
@@ -1006,9 +1007,7 @@ class PutSessionResponse {
     final requestAttributes = this.requestAttributes;
     final sessionId = this.sessionId;
     final sessionState = this.sessionState;
-    return {
-      if (audioStream != null) 'audioStream': base64Encode(audioStream),
-    };
+    return {};
   }
 }
 
@@ -1152,7 +1151,7 @@ class RecognizeUtteranceResponse {
   /// example: Suppose that the Lambda function successfully fulfilled the intent,
   /// and sent a message to convey to the user. Then Amazon Lex V2 sends that
   /// message in the response.
-  final Uint8List? audioStream;
+  final Stream<List<int>>? audioStream;
 
   /// Content type as specified in the <code>responseContentType</code> in the
   /// request.
@@ -1248,9 +1247,7 @@ class RecognizeUtteranceResponse {
     final requestAttributes = this.requestAttributes;
     final sessionId = this.sessionId;
     final sessionState = this.sessionState;
-    return {
-      if (audioStream != null) 'audioStream': base64Encode(audioStream),
-    };
+    return {};
   }
 }
 

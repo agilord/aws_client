@@ -419,7 +419,7 @@ class LexRuntime {
     required String botAlias,
     required String botName,
     required String contentType,
-    required Uint8List inputStream,
+    required Stream<List<int>> inputStream,
     required String userId,
     String? accept,
     Object? activeContexts,
@@ -444,11 +444,12 @@ class LexRuntime {
       method: 'POST',
       requestUri:
           '/bot/${Uri.encodeComponent(botName)}/alias/${Uri.encodeComponent(botAlias)}/user/${Uri.encodeComponent(userId)}/content',
+      unsignedPayload: true,
       headers: headers,
       exceptionFnMap: _exceptionFns,
     );
     return PostContentResponse(
-      audioStream: await response.stream.toBytes(),
+      audioStream: response.stream,
       activeContexts: _s.extractHeaderJsonValue(
           response.headers, 'x-amz-lex-active-contexts'),
       alternativeIntents: _s.extractHeaderJsonValue(
@@ -804,7 +805,7 @@ class LexRuntime {
       exceptionFnMap: _exceptionFns,
     );
     return PutSessionResponse(
-      audioStream: await response.stream.toBytes(),
+      audioStream: response.stream,
       activeContexts: _s.extractHeaderJsonValue(
           response.headers, 'x-amz-lex-active-contexts'),
       contentType:
@@ -976,7 +977,7 @@ class PostContentResponse {
   /// Suppose that the Lambda function successfully fulfilled the intent, and sent
   /// a message to convey to the user. Then Amazon Lex sends that message in the
   /// response.
-  final Uint8List? audioStream;
+  final Stream<List<int>>? audioStream;
 
   /// The version of the bot that responded to the conversation. You can use this
   /// information to help determine if one version of a bot is performing better
@@ -1220,9 +1221,7 @@ class PostContentResponse {
     final sessionId = this.sessionId;
     final slotToElicit = this.slotToElicit;
     final slots = this.slots;
-    return {
-      if (audioStream != null) 'audioStream': base64Encode(audioStream),
-    };
+    return {};
   }
 }
 
@@ -1490,7 +1489,7 @@ class PutSessionResponse {
   final Object? activeContexts;
 
   /// The audio version of the message to convey to the user.
-  final Uint8List? audioStream;
+  final Stream<List<int>>? audioStream;
 
   /// Content type as specified in the <code>Accept</code> HTTP header in the
   /// request.
@@ -1618,9 +1617,7 @@ class PutSessionResponse {
     final sessionId = this.sessionId;
     final slotToElicit = this.slotToElicit;
     final slots = this.slots;
-    return {
-      if (audioStream != null) 'audioStream': base64Encode(audioStream),
-    };
+    return {};
   }
 }
 

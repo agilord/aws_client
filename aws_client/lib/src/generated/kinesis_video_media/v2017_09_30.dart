@@ -162,7 +162,7 @@ class KinesisVideoMedia {
       exceptionFnMap: _exceptionFns,
     );
     return GetMediaOutput(
-      payload: await response.stream.toBytes(),
+      payload: response.stream,
       contentType:
           _s.extractHeaderStringValue(response.headers, 'Content-Type'),
     );
@@ -246,7 +246,7 @@ class GetMediaOutput {
   /// 5000 - Internal error
   /// </li>
   /// </ul>
-  final Uint8List? payload;
+  final Stream<List<int>>? payload;
 
   GetMediaOutput({
     this.contentType,
@@ -256,9 +256,7 @@ class GetMediaOutput {
   Map<String, dynamic> toJson() {
     final contentType = this.contentType;
     final payload = this.payload;
-    return {
-      if (payload != null) 'Payload': base64Encode(payload),
-    };
+    return {};
   }
 }
 

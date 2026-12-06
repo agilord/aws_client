@@ -808,7 +808,7 @@ class BedrockAgentCore {
       exceptionFnMap: _exceptionFns,
     );
     return InvokeAgentRuntimeResponse(
-      response: await response.stream.toBytes(),
+      response: response.stream,
       contentType:
           _s.extractHeaderStringValue(response.headers, 'Content-Type')!,
       baggage: _s.extractHeaderStringValue(response.headers, 'baggage'),
@@ -4417,7 +4417,7 @@ class InvokeAgentRuntimeResponse {
   /// the specific agent configuration and the requested accept type. For most
   /// agents, this is a JSON object containing the agent's response to the user's
   /// request.
-  final Uint8List? response;
+  final Stream<List<int>>? response;
 
   /// The identifier of the runtime session.
   final String? runtimeSessionId;
@@ -4459,9 +4459,7 @@ class InvokeAgentRuntimeResponse {
     final traceId = this.traceId;
     final traceParent = this.traceParent;
     final traceState = this.traceState;
-    return {
-      if (response != null) 'response': base64Encode(response),
-    };
+    return {};
   }
 }
 

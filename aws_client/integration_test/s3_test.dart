@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:aws_client/s3.dart';
+import 'package:http/http.dart' show ByteStream;
 import 'package:test/test.dart';
 
 import 'harness.dart';
@@ -23,11 +24,14 @@ void main() {
   });
   tearDown(() => s3.close());
 
+  Future<String> text(Stream<List<int>>? body) =>
+      utf8.decoder.bind(body!).join();
+
   Future<void> putText(String key, String body, {String? contentType}) =>
       s3.putObject(
         bucket: bucket,
         key: key,
-        body: Uint8List.fromList(utf8.encode(body)),
+        body: Stream.value(utf8.encode(body)),
         contentType: contentType,
       );
 
@@ -36,7 +40,7 @@ void main() {
         contentType: 'text/plain');
 
     final got = await s3.getObject(bucket: bucket, key: 'folder/object.txt');
-    expect(utf8.decode(got.body!), equals('rest-xml-payload'));
+    expect(await text(got.body), equals('rest-xml-payload'));
     expect(got.contentType, contains('text/plain'));
 
     expectRecent(got.lastModified);
@@ -44,6 +48,29 @@ void main() {
     final listed = await s3.listObjectsV2(bucket: bucket);
     final keys = (listed.contents ?? []).map((o) => o.key);
     expect(keys, contains('folder/object.txt'));
+  });
+
+  test('a body of known length is sent as it is read', () async {
+    final chunks = [
+      for (var i = 0; i < 4; i++)
+        Uint8List(256 * 1024)..fillRange(0, 256 * 1024, 0x30 + i),
+    ];
+    final length = chunks.fold(0, (sum, c) => sum + c.length);
+    var read = 0;
+    await s3.putObject(
+      bucket: bucket,
+      key: 'streamed.bin',
+      body: Stream.fromIterable(chunks).map((c) {
+        read += c.length;
+        return c;
+      }),
+      contentLength: length,
+    );
+    expect(read, equals(length));
+
+    final got = await s3.getObject(bucket: bucket, key: 'streamed.bin');
+    final bytes = await ByteStream(got.body!).toBytes();
+    expect(bytes, equals(chunks.expand((c) => c).toList()));
   });
 
   test('copy an object, then head the copy', () async {
@@ -65,7 +92,7 @@ void main() {
     await s3.putObject(
       bucket: bucket,
       key: 'tagged.txt',
-      body: Uint8List.fromList(utf8.encode('payload')),
+      body: Stream.value(utf8.encode('payload')),
       metadata: {'project': 'aws-client'},
     );
 
@@ -108,14 +135,16 @@ void main() {
       key: key,
       uploadId: uploadId,
       partNumber: 1,
-      body: part1,
+      body: Stream.value(part1),
+      contentLength: part1.length,
     );
     final partTwo = await s3.uploadPart(
       bucket: bucket,
       key: key,
       uploadId: uploadId,
       partNumber: 2,
-      body: part2,
+      body: Stream.value(part2),
+      contentLength: part2.length,
     );
 
     await s3.completeMultipartUpload(
@@ -131,8 +160,9 @@ void main() {
     );
 
     final got = await s3.getObject(bucket: bucket, key: key);
-    expect(got.body!.length, equals(part1.length + part2.length));
-    expect(utf8.decode(got.body!.sublist(part1.length)), equals('tail'));
+    final bytes = await ByteStream(got.body!).toBytes();
+    expect(bytes.length, equals(part1.length + part2.length));
+    expect(utf8.decode(bytes.sublist(part1.length)), equals('tail'));
   });
 
   test('object keys with XML-special characters survive batch delete',
@@ -141,7 +171,7 @@ void main() {
     await putText(key, 'data');
 
     final got = await s3.getObject(bucket: bucket, key: key);
-    expect(utf8.decode(got.body!), equals('data'));
+    expect(await text(got.body), equals('data'));
 
     final deleted = await s3.deleteObjects(
       bucket: bucket,
@@ -182,7 +212,7 @@ void main() {
       key: 'ranged.txt',
       range: 'bytes=2-5',
     );
-    expect(utf8.decode(got.body!), equals('cdef'));
+    expect(await text(got.body), equals('cdef'));
   });
 
   test('object tagging round-trips through put and get', () async {
@@ -228,7 +258,7 @@ void main() {
     await s3.putObject(
       bucket: bucket,
       key: 'cold.txt',
-      body: Uint8List.fromList(utf8.encode('archive me')),
+      body: Stream.value(utf8.encode('archive me')),
       storageClass: StorageClass.standardIa,
     );
 

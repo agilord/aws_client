@@ -19,7 +19,8 @@ import 'package:aws_client/src/shared/shared.dart'
         nonNullableTimeStampFromJson,
         timeStampFromJson;
 
-export 'package:aws_client/src/shared/shared.dart' show AwsClientCredentials;
+export 'package:aws_client/src/shared/shared.dart'
+    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
 
 class RestJsonProtocol {
   final _s.RestJsonProtocol _protocol;
@@ -29,6 +30,7 @@ class RestJsonProtocol {
     _s.AwsClientCredentialsProvider? credentialsProvider,
     _s.Client? client,
     String? endpointUrl,
+    _s.RetryOptions? retryOptions,
     bool disableHostPrefix = false,
   }) {
     final service = _s.ServiceMetadata(
@@ -41,6 +43,7 @@ class RestJsonProtocol {
             service: service, region: region, endpointUrl: endpointUrl),
         credentials: credentials,
         credentialsProvider: credentialsProvider,
+        retryOptions: retryOptions,
         disableHostPrefix: disableHostPrefix,
       ),
     );
@@ -1982,7 +1985,7 @@ class RestJsonProtocol {
   /// this example, no JSON document is synthesized because the payload is not a
   /// structure or a union type.
   Future<StreamingTraitsInputOutput> streamingTraits({
-    Uint8List? blob,
+    Stream<List<int>>? blob,
     String? foo,
   }) async {
     final headers = <String, String>{
@@ -1996,7 +1999,7 @@ class RestJsonProtocol {
       exceptionFnMap: _exceptionFns,
     );
     return StreamingTraitsInputOutput(
-      blob: await response.stream.toBytes(),
+      blob: response.stream,
       foo: _s.extractHeaderStringValue(response.headers, 'X-Foo'),
     );
   }
@@ -2005,7 +2008,7 @@ class RestJsonProtocol {
   /// length in the request body. In this example, no JSON document is
   /// synthesized because the payload is not a structure or a union type.
   Future<void> streamingTraitsRequireLength({
-    Uint8List? blob,
+    Stream<List<int>>? blob,
     String? foo,
   }) async {
     final headers = <String, String>{
@@ -2015,6 +2018,7 @@ class RestJsonProtocol {
       payload: blob,
       method: 'POST',
       requestUri: '/StreamingTraitsRequireLength',
+      requiresLength: true,
       headers: headers,
       exceptionFnMap: _exceptionFns,
     );
@@ -2024,7 +2028,7 @@ class RestJsonProtocol {
   /// body. This examples uses a `@mediaType` trait on the payload to force a
   /// custom content-type to be serialized.
   Future<StreamingTraitsWithMediaTypeInputOutput> streamingTraitsWithMediaType({
-    Uint8List? blob,
+    Stream<List<int>>? blob,
     String? foo,
   }) async {
     final headers = <String, String>{
@@ -2038,7 +2042,7 @@ class RestJsonProtocol {
       exceptionFnMap: _exceptionFns,
     );
     return StreamingTraitsWithMediaTypeInputOutput(
-      blob: await response.stream.toBytes(),
+      blob: response.stream,
       foo: _s.extractHeaderStringValue(response.headers, 'X-Foo'),
     );
   }
@@ -3688,7 +3692,7 @@ class SparseJsonMapsInputOutput {
 
 /// @nodoc
 class StreamingTraitsInputOutput {
-  final Uint8List? blob;
+  final Stream<List<int>>? blob;
   final String? foo;
 
   StreamingTraitsInputOutput({
@@ -3699,15 +3703,13 @@ class StreamingTraitsInputOutput {
   Map<String, dynamic> toJson() {
     final blob = this.blob;
     final foo = this.foo;
-    return {
-      if (blob != null) 'blob': base64Encode(blob),
-    };
+    return {};
   }
 }
 
 /// @nodoc
 class StreamingTraitsWithMediaTypeInputOutput {
-  final Uint8List? blob;
+  final Stream<List<int>>? blob;
   final String? foo;
 
   StreamingTraitsWithMediaTypeInputOutput({
@@ -3718,9 +3720,7 @@ class StreamingTraitsWithMediaTypeInputOutput {
   Map<String, dynamic> toJson() {
     final blob = this.blob;
     final foo = this.foo;
-    return {
-      if (blob != null) 'blob': base64Encode(blob),
-    };
+    return {};
   }
 }
 

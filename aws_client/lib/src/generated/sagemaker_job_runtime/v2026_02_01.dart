@@ -203,7 +203,7 @@ class SagemakerJobRuntime {
       exceptionFnMap: _exceptionFns,
     );
     return SampleWithResponseStreamResponse(
-      body: await response.stream.toBytes(),
+      body: response.stream,
       contentType:
           _s.extractHeaderStringValue(response.headers, 'Content-Type'),
     );
@@ -297,7 +297,7 @@ class SampleResponse {
 /// @nodoc
 class SampleWithResponseStreamResponse {
   /// The streaming response body, delivered as a series of PayloadPart events.
-  final Uint8List body;
+  final Stream<List<int>> body;
 
   /// MIME type of the streaming inference result.
   final String? contentType;
@@ -310,9 +310,7 @@ class SampleWithResponseStreamResponse {
   Map<String, dynamic> toJson() {
     final body = this.body;
     final contentType = this.contentType;
-    return {
-      'Body': base64Encode(body),
-    };
+    return {};
   }
 }
 

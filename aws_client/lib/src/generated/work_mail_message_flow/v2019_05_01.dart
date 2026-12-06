@@ -86,7 +86,7 @@ class WorkMailMessageFlow {
       exceptionFnMap: _exceptionFns,
     );
     return GetRawMessageContentResponse(
-      messageContent: await response.stream.toBytes(),
+      messageContent: response.stream,
     );
   }
 
@@ -136,7 +136,7 @@ class WorkMailMessageFlow {
 /// @nodoc
 class GetRawMessageContentResponse {
   /// The raw content of the email message, in MIME format.
-  final Uint8List messageContent;
+  final Stream<List<int>> messageContent;
 
   GetRawMessageContentResponse({
     required this.messageContent,
@@ -144,9 +144,7 @@ class GetRawMessageContentResponse {
 
   Map<String, dynamic> toJson() {
     final messageContent = this.messageContent;
-    return {
-      'messageContent': base64Encode(messageContent),
-    };
+    return {};
   }
 }
 

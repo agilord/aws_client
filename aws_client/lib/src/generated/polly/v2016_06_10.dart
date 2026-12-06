@@ -660,7 +660,7 @@ class Polly {
       exceptionFnMap: _exceptionFns,
     );
     return SynthesizeSpeechOutput(
-      audioStream: await response.stream.toBytes(),
+      audioStream: response.stream,
       contentType:
           _s.extractHeaderStringValue(response.headers, 'Content-Type'),
       requestCharacters: _s.extractHeaderIntValue(
@@ -1052,7 +1052,7 @@ class StartSpeechSynthesisTaskOutput {
 /// @nodoc
 class SynthesizeSpeechOutput {
   /// Stream containing the synthesized speech.
-  final Uint8List? audioStream;
+  final Stream<List<int>>? audioStream;
 
   /// Specifies the type audio stream. This should reflect the
   /// <code>OutputFormat</code> parameter in your request.
@@ -1104,9 +1104,7 @@ class SynthesizeSpeechOutput {
     final audioStream = this.audioStream;
     final contentType = this.contentType;
     final requestCharacters = this.requestCharacters;
-    return {
-      if (audioStream != null) 'AudioStream': base64Encode(audioStream),
-    };
+    return {};
   }
 }
 

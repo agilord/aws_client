@@ -1971,7 +1971,7 @@ class MediaLive {
       exceptionFnMap: _exceptionFns,
     );
     return DescribeInputDeviceThumbnailResponse(
-      body: await response.stream.toBytes(),
+      body: response.stream,
       contentLength:
           _s.extractHeaderIntValue(response.headers, 'Content-Length'),
       contentType: _s
@@ -7810,7 +7810,7 @@ class DescribeInputDeviceResponse {
 class DescribeInputDeviceThumbnailResponse {
   /// The binary data for the thumbnail that the Link device has most recently
   /// sent to MediaLive.
-  final Uint8List? body;
+  final Stream<List<int>>? body;
 
   /// The length of the content.
   final int? contentLength;
@@ -7838,9 +7838,7 @@ class DescribeInputDeviceThumbnailResponse {
     final contentType = this.contentType;
     final eTag = this.eTag;
     final lastModified = this.lastModified;
-    return {
-      if (body != null) 'body': base64Encode(body),
-    };
+    return {};
   }
 }
 

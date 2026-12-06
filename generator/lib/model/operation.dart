@@ -2,6 +2,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 import 'api.dart';
 import 'descriptor.dart';
+import 'shape.dart';
 
 part 'operation.g.dart';
 
@@ -75,6 +76,33 @@ class Operation {
   }
 
   bool get hasReturnType => returnType != 'void';
+
+  Member? get _streamingInputPayload {
+    final payload = input?.payloadMember;
+    return payload != null && payload.isStreamingBlob ? payload : null;
+  }
+
+  /// Whether the input's streaming payload may be signed `UNSIGNED-PAYLOAD`
+  /// and sent as it is read: S3 takes that on every operation, other
+  /// services on those modeled `v4-unsigned-body`.
+  bool get takesUnsignedPayload {
+    if (_streamingInputPayload == null) return false;
+    final signingName =
+        api.metadata.signingName ?? api.metadata.endpointPrefix;
+    return authtype == 'v4-unsigned-body' || signingName == 's3';
+  }
+
+  /// Whether the input's streaming payload must be sent with its length: its
+  /// shape requires one, or the input has a `Content-Length` member to give
+  /// it.
+  bool get payloadRequiresLength {
+    final payload = _streamingInputPayload;
+    if (payload == null) return false;
+    return payload.shapeClass!.requiresLength ||
+        input!.shapeClass!.members.any((m) =>
+            m.isHeader &&
+            (m.locationName ?? m.name).toLowerCase() == 'content-length');
+  }
 
   String get returnType {
     var returnType = output?.shape ?? 'void';

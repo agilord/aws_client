@@ -30,7 +30,7 @@ void main() {
     );
 
     await service.streamingTraits(
-      blob: Uint8List.fromList('blobby blob blob'.codeUnits),
+      blob: Stream.value(Uint8List.fromList('blobby blob blob'.codeUnits)),
       foo: "Foo",
     );
   });
@@ -71,7 +71,8 @@ void main() {
     );
 
     final output = await service.streamingTraits();
-    expect(output.blob, utf8.encode('blobby blob blob'));
+    expect(await ByteStream(output.blob!).toBytes(),
+        utf8.encode('blobby blob blob'));
     expect(output.foo, "Foo");
   });
 
@@ -87,7 +88,7 @@ void main() {
     );
 
     final output = await service.streamingTraits();
-    expect(output.blob, isNull);
+    expect(await ByteStream(output.blob!).toBytes(), isEmpty);
     expect(output.foo, "Foo");
   }, skip: r'''Auto-recorded: Suite 2 vector fails today''');
 }

@@ -183,7 +183,7 @@ class MediaStoreData {
       exceptionFnMap: _exceptionFns,
     );
     return GetObjectResponse(
-      body: await response.stream.toBytes(),
+      body: response.stream,
       cacheControl:
           _s.extractHeaderStringValue(response.headers, 'Cache-Control'),
       contentLength:
@@ -322,7 +322,7 @@ class MediaStoreData {
   /// To use this header, you must also set the HTTP
   /// <code>Transfer-Encoding</code> header to <code>chunked</code>.
   Future<PutObjectResponse> putObject({
-    required Uint8List body,
+    required Stream<List<int>> body,
     required String path,
     String? cacheControl,
     String? contentType,
@@ -340,6 +340,7 @@ class MediaStoreData {
       payload: body,
       method: 'PUT',
       requestUri: '/${path.split('/').map(Uri.encodeComponent).join('/')}',
+      unsignedPayload: true,
       headers: headers,
       exceptionFnMap: _exceptionFns,
     );
@@ -408,7 +409,7 @@ class GetObjectResponse {
   final int statusCode;
 
   /// The bytes of the object.
-  final Uint8List? body;
+  final Stream<List<int>>? body;
 
   /// An optional <code>CacheControl</code> header that allows the caller to
   /// control the object's cache behavior. Headers can be passed in as specified
@@ -453,9 +454,7 @@ class GetObjectResponse {
     final contentType = this.contentType;
     final eTag = this.eTag;
     final lastModified = this.lastModified;
-    return {
-      if (body != null) 'Body': base64Encode(body),
-    };
+    return {};
   }
 }
 

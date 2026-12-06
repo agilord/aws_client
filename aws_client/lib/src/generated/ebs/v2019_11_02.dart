@@ -234,7 +234,7 @@ class Ebs {
       exceptionFnMap: _exceptionFns,
     );
     return GetSnapshotBlockResponse(
-      blockData: await response.stream.toBytes(),
+      blockData: response.stream,
       checksum: _s.extractHeaderStringValue(response.headers, 'x-amz-Checksum'),
       checksumAlgorithm: _s
           .extractHeaderStringValue(
@@ -488,7 +488,7 @@ class Ebs {
   /// Parameter [progress] :
   /// The progress of the write process, as a percentage.
   Future<PutSnapshotBlockResponse> putSnapshotBlock({
-    required Uint8List blockData,
+    required Stream<List<int>> blockData,
     required int blockIndex,
     required String checksum,
     required ChecksumAlgorithm checksumAlgorithm,
@@ -520,6 +520,7 @@ class Ebs {
       method: 'PUT',
       requestUri:
           '/snapshots/${Uri.encodeComponent(snapshotId)}/blocks/${Uri.encodeComponent(blockIndex.toString())}',
+      unsignedPayload: true,
       headers: headers,
       exceptionFnMap: _exceptionFns,
     );
@@ -737,7 +738,7 @@ class CompleteSnapshotResponse {
 /// @nodoc
 class GetSnapshotBlockResponse {
   /// The data content of the block.
-  final Uint8List? blockData;
+  final Stream<List<int>>? blockData;
 
   /// The checksum generated for the block, which is Base64 encoded.
   final String? checksum;
@@ -760,9 +761,7 @@ class GetSnapshotBlockResponse {
     final checksum = this.checksum;
     final checksumAlgorithm = this.checksumAlgorithm;
     final dataLength = this.dataLength;
-    return {
-      if (blockData != null) 'BlockData': base64Encode(blockData),
-    };
+    return {};
   }
 }
 
