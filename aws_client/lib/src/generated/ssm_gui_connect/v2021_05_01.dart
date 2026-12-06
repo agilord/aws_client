@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2021_05_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Systems Manager GUI Connect, a component of Fleet Manager, lets you connect
 /// to your Window Server-type Amazon Elastic Compute Cloud (Amazon EC2)

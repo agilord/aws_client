@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2024_01_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// <i>Amazon Web Services End User Messaging Social</i>, also referred to as
 /// Social messaging, is a messaging service that enables application developers

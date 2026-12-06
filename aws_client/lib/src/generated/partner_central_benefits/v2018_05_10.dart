@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2018_05_10.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// AWS Partner Central Benefits Service provides APIs for managing partner
 /// benefits, applications, and allocations within the AWS Partner Network

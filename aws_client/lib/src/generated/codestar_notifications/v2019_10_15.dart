@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2019_10_15.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// This CodeStar Notifications API Reference provides descriptions and usage
 /// examples of the operations and data types for the CodeStar Notifications

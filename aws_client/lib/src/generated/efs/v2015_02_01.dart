@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2015_02_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Elastic File System (Amazon EFS) provides simple, scalable file
 /// storage for use with Amazon EC2 Linux and Mac instances in the Amazon Web

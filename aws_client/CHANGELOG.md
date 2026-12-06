@@ -2,26 +2,32 @@
 
 ## 0.12.0
 
-- **Breaking:** a payload AWS models as streaming (S3's `GetObject`,
-  `PutObject` and `UploadPart` bodies among those of 21 services) is now a
-  `Stream<List<int>>` instead of a `Uint8List`, so the client never holds an
-  object whole unless its caller does:
-  - An output's stream is the response's own, read once by the caller:
-    `await ByteStream(output.body!).toBytes()` (`package:http`) for its bytes,
-    or `pipe` it to a file. Until it is read or cancelled, the connection
-    stays in use. `toJson()` leaves it out.
-  - An input's stream is sent as it is read, signed `UNSIGNED-PAYLOAD`, where
-    the service accepts that (S3, and operations modeled `v4-unsigned-body`).
-    S3 needs its length: pass `contentLength` along, or the stream is read
-    whole first and hashed, as before. Such a body is sent once, never
-    retried, since it cannot be read again; S3 verifies it against a
-    `checksumSHA256` when one is given. `Stream.value(bytes)` sends bytes
-    already in memory.
-  - Where the service must hash the body (Glacier, Lambda, CloudSearch
-    Domain, CodeArtifact, Lookout for Vision, Omics read set parts), the
-    stream is read whole, hashed and sent as before.
-- The request signer signs an `x-amz-content-sha256` header set beforehand
-  instead of hashing the body, and hashes a body once instead of twice.
+- **Breaking:** S3 objects and other streaming bodies no longer have to fit
+  in memory.
+  - Uploads take an `AwsBody`:
+    ```dart
+    // Bytes you already have
+    await s3.putObject(bucket: bucket, key: key, body: AwsBody.bytes(bytes));
+
+    // A file, read as it is sent
+    await s3.putObject(
+      bucket: bucket,
+      key: key,
+      body: AwsBody.stream(file.openRead(), length: file.lengthSync()),
+    );
+    ```
+    The length now comes from the body, so S3's `contentLength` parameter is
+    gone. A stream is sent once and not retried, since it can only be read
+    once. `AwsBody.chunked(stream)` sends a stream of unknown length to the
+    services that accept one (Lex, MediaStore).
+  - Downloads return a `ByteStream`:
+    ```dart
+    final bytes = await object.body!.toBytes();
+    ```
+    Read it or cancel it: its connection stays open until you do.
+  - Glacier, Lambda and a few other services need the body's hash, so they
+    still read a stream into memory before sending it.
+- Signing hashes a body once instead of twice.
 - **Breaking:** removed the dated service libraries such as
   `package:aws_client/s3_2006_03_01.dart`. Since 0.9.0 every service has a
   single API version, so each one duplicated its undated library: import

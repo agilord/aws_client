@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2018_10_26.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Security Hub CSPM provides you with a comprehensive view of your security
 /// state in Amazon Web Services and helps you assess your Amazon Web Services

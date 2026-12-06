@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2016_06_02.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// This is the <i>Shield Advanced API Reference</i>. This guide is for
 /// developers who need detailed information about the Shield Advanced API

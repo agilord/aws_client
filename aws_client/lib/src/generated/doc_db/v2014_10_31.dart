@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2014_10_31.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon DocumentDB is a fast, reliable, and fully managed database service.
 /// Amazon DocumentDB makes it easy to set up, operate, and scale

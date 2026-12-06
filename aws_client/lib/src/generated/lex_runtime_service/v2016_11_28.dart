@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2016_11_28.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Lex provides both build and runtime endpoints. Each endpoint provides
 /// a set of operations (API). Your conversational bot uses the runtime API to
@@ -419,7 +424,7 @@ class LexRuntime {
     required String botAlias,
     required String botName,
     required String contentType,
-    required Stream<List<int>> inputStream,
+    required _s.AwsBody inputStream,
     required String userId,
     String? accept,
     Object? activeContexts,
@@ -977,7 +982,7 @@ class PostContentResponse {
   /// Suppose that the Lambda function successfully fulfilled the intent, and sent
   /// a message to convey to the user. Then Amazon Lex sends that message in the
   /// response.
-  final Stream<List<int>>? audioStream;
+  final _s.ByteStream? audioStream;
 
   /// The version of the bot that responded to the conversation. You can use this
   /// information to help determine if one version of a bot is performing better
@@ -1489,7 +1494,7 @@ class PutSessionResponse {
   final Object? activeContexts;
 
   /// The audio version of the message to convey to the user.
-  final Stream<List<int>>? audioStream;
+  final _s.ByteStream? audioStream;
 
   /// Content type as specified in the <code>Accept</code> HTTP header in the
   /// request.

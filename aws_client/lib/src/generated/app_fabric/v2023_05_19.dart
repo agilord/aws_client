@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2023_05_19.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Web Services AppFabric quickly connects software as a service (SaaS)
 /// applications across your organization. This allows IT and security teams to

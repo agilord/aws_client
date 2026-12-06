@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2013_01_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// You use the AmazonCloudSearch2013 API to upload documents to a search domain
 /// and search those documents.
@@ -612,7 +617,7 @@ class CloudSearchDomain {
   /// A batch of documents formatted in JSON or HTML.
   Future<UploadDocumentsResponse> uploadDocuments({
     required ContentType contentType,
-    required Stream<List<int>> documents,
+    required _s.AwsBody documents,
   }) async {
     final headers = <String, String>{
       'Content-Type': contentType.value,

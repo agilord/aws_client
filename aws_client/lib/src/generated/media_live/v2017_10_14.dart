@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_10_14.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// API for AWS Elemental MediaLive
 class MediaLive {
@@ -7810,7 +7815,7 @@ class DescribeInputDeviceResponse {
 class DescribeInputDeviceThumbnailResponse {
   /// The binary data for the thumbnail that the Link device has most recently
   /// sent to MediaLive.
-  final Stream<List<int>>? body;
+  final _s.ByteStream? body;
 
   /// The length of the content.
   final int? contentLength;

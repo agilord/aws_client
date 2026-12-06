@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2014_11_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Key Management Service (KMS) is an encryption and key management web
 /// service. This guide describes the KMS operations that you can call

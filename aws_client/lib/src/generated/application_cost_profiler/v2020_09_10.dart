@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2020_09_10.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// This reference provides descriptions of the AWS Application Cost Profiler
 /// API.

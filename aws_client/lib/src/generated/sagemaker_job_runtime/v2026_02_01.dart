@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2026_02_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Agentic RFT Runtime Service - manages trajectory and transition data for
 /// reinforcement fine-tuning jobs.
@@ -297,7 +302,7 @@ class SampleResponse {
 /// @nodoc
 class SampleWithResponseStreamResponse {
   /// The streaming response body, delivered as a series of PayloadPart events.
-  final Stream<List<int>> body;
+  final _s.ByteStream body;
 
   /// MIME type of the streaming inference result.
   final String? contentType;

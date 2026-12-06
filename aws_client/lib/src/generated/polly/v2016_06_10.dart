@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2016_06_10.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Polly is a web service that makes it easy to synthesize speech from
 /// text.
@@ -1052,7 +1057,7 @@ class StartSpeechSynthesisTaskOutput {
 /// @nodoc
 class SynthesizeSpeechOutput {
   /// Stream containing the synthesized speech.
-  final Stream<List<int>>? audioStream;
+  final _s.ByteStream? audioStream;
 
   /// Specifies the type audio stream. This should reflect the
   /// <code>OutputFormat</code> parameter in your request.

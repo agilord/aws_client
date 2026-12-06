@@ -3,12 +3,12 @@ import 'dart:convert';
 import 'package:http/http.dart';
 
 import '../credentials.dart';
+import 'aws_body.dart';
 import 'default_credentials.dart';
 import 'endpoint.dart';
 import 'retry.dart';
 import 'shared.dart';
 import 'sign.dart';
-import 'streamed_body.dart';
 
 class RestJsonProtocol {
   final Client _client;
@@ -81,10 +81,9 @@ class RestJsonProtocol {
     Endpoint? endpoint,
     String? hostPrefix,
   }) async {
-    if (payload is Stream<List<int>> &&
-        !sendsAsRead(payload, headers,
-            unsignedPayload: unsignedPayload, requiresLength: requiresLength)) {
-      payload = await ByteStream(payload).toBytes();
+    if (payload is AwsBody) {
+      payload = await payloadOf(payload,
+          unsignedPayload: unsignedPayload, requiresLength: requiresLength);
     }
     final ep = endpoint ?? _endpoint;
     var uri = Uri.parse('${ep.url}$requestUri');
@@ -105,7 +104,10 @@ class RestJsonProtocol {
         if (payload is List<int>) {
           rq.bodyBytes = payload;
           rq.headers['content-type'] = 'application/octet-stream';
-        } else if (payload is Stream<List<int>>) {
+        } else if (payload is AwsBody) {
+          if (payload.length case final length?) {
+            rq.headers['content-length'] = '$length';
+          }
           rq.headers['content-type'] = 'application/octet-stream';
           rq.headers['x-amz-content-sha256'] = unsignedPayloadHash;
         } else if (payload is String) {
@@ -135,13 +137,11 @@ class RestJsonProtocol {
           credentials: credentials,
         );
       }
-      return payload is Stream<List<int>> ? withStreamedBody(rq, payload) : rq;
+      return payload is AwsBody ? withStreamedBody(rq, payload) : rq;
     }
 
     return sendWithRetry(
-      options: payload is Stream<List<int>>
-          ? RetryOptions.disabled()
-          : _retryOptions,
+      options: payload is AwsBody ? RetryOptions.disabled() : _retryOptions,
       attempt: () async {
         final rs = await _client.send(await buildRequest());
 

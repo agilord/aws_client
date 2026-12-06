@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_05_31.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// The AWS Migration Hub API methods help to obtain server and application
 /// migration status and integrate your resource-specific migration tool by

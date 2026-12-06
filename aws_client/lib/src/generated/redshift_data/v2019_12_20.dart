@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2019_12_20.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// You can use the Amazon Redshift Data API to run queries on Amazon Redshift
 /// tables. You can run SQL statements, which are committed if the statement

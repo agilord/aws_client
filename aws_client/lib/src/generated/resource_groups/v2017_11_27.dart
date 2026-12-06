@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_11_27.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Resource Groups lets you organize Amazon Web Services resources such as
 /// Amazon Elastic Compute Cloud instances, Amazon Relational Database Service

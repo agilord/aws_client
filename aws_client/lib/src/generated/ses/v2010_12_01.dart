@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2010_12_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// This document contains reference information for the <a
 /// href="https://aws.amazon.com/ses/">Amazon Simple Email Service</a> (Amazon

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_09_30.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 ///
 class KinesisVideoArchivedMedia {
@@ -1306,7 +1311,7 @@ class GetClipOutput {
   /// from the specified start timestamp. For more information, see <a
   /// href="https://docs.aws.amazon.com/kinesisvideostreams/latest/dg/limits.html">Kinesis
   /// Video Streams Limits</a>.
-  final Stream<List<int>>? payload;
+  final _s.ByteStream? payload;
 
   GetClipOutput({
     this.contentType,
@@ -1446,7 +1451,7 @@ class GetMediaForFragmentListOutput {
   /// AWS_KINESISVIDEO_EXCEPTION_MESSAGE - A text description of the exception
   /// </li>
   /// </ul>
-  final Stream<List<int>>? payload;
+  final _s.ByteStream? payload;
 
   GetMediaForFragmentListOutput({
     this.contentType,

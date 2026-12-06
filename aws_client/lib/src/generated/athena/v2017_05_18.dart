@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_05_18.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Athena is an interactive query service that lets you use standard SQL
 /// to analyze data directly in Amazon S3. You can point Athena at your data in

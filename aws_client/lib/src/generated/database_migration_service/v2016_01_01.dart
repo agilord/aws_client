@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2016_01_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Database Migration Service (DMS) can migrate your data to and from the most
 /// widely used commercial and open-source databases such as Oracle, PostgreSQL,

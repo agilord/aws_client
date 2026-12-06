@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2014_11_13.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Elastic Container Service (Amazon ECS) is a highly scalable, fast,
 /// container management service. It makes it easy to run, stop, and manage

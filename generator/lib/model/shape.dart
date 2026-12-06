@@ -127,7 +127,13 @@ class Shape {
     value?.api = api;
     for (var m in members) {
       m.api = api;
+      m.parent = this;
     }
+  }
+
+  void removeMember(Member member) {
+    membersMap!.remove(member.name);
+    _members.remove(member);
   }
 
   List<Member> get members => _members;
@@ -203,6 +209,8 @@ class Shape {
 class Member {
   @JsonKey(includeFromJson: false, includeToJson: false)
   late Api api;
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  late Shape parent;
   @JsonKey(includeFromJson: false, includeToJson: false)
   late String name;
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -289,11 +297,16 @@ class Member {
       shapeClass?.type == 'blob' &&
       (streaming || (shapeClass?.streaming ?? false));
 
+  /// Its type as an operation's parameter: always sent, never read.
+  String get parameterDartType => isStreamingBlob ? '_s.AwsBody' : dartType;
+
   String get dartType {
     final dartType = shape;
     final type = shapeClass?.type;
 
-    if (isStreamingBlob) return 'Stream<List<int>>';
+    if (isStreamingBlob) {
+      return api.isOutput(parent) ? '_s.ByteStream' : '_s.AwsBody';
+    }
 
     if (jsonvalue || shapeClass?.member?.jsonvalue == true) {
       if (shapeClass?.type == 'list') {

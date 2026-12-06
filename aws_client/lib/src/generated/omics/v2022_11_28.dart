@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2022_11_28.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Web Services HealthOmics is a service that helps users such as
 /// bioinformaticians, researchers, and scientists to store, query, analyze, and
@@ -3719,7 +3724,7 @@ class Omics {
   Future<UploadReadSetPartResponse> uploadReadSetPart({
     required int partNumber,
     required ReadSetPartSource partSource,
-    required Stream<List<int>> payload,
+    required _s.AwsBody payload,
     required String sequenceStoreId,
     required String uploadId,
   }) async {
@@ -7094,7 +7099,7 @@ class ListReferencesResponse {
 /// @nodoc
 class GetReferenceResponse {
   /// The reference file payload.
-  final Stream<List<int>>? payload;
+  final _s.ByteStream? payload;
 
   GetReferenceResponse({
     this.payload,
@@ -9609,7 +9614,7 @@ class ListReadSetsResponse {
 /// @nodoc
 class GetReadSetResponse {
   /// The read set file payload.
-  final Stream<List<int>>? payload;
+  final _s.ByteStream? payload;
 
   GetReadSetResponse({
     this.payload,

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2023_05_15.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Web Services RTB Fabric provides secure, low-latency infrastructure
 /// for connecting real-time bidding (RTB) applications. Rather than hosting

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2016_06_27.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// This is the API Reference for <a
 /// href="https://docs.aws.amazon.com/rekognition/latest/dg/images.html">Amazon

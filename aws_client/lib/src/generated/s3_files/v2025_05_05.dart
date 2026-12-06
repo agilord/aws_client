@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2025_05_05.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// S3 Files makes S3 buckets accessible as high-performance file systems
 /// powered by EFS. This service enables file system interface access to S3 data

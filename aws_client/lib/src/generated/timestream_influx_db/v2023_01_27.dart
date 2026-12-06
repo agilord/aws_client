@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2023_01_27.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Timestream for InfluxDB is a managed time-series database engine that
 /// makes it easy for application developers and DevOps teams to run InfluxDB

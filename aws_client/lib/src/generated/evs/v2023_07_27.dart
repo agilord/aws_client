@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2023_07_27.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Elastic VMware Service (Amazon EVS) is a service that you can use to
 /// deploy a VMware Cloud Foundation (VCF) software environment directly on EC2

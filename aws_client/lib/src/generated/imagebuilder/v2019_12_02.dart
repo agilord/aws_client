@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2019_12_02.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// EC2 Image Builder is a fully managed Amazon Web Services service that makes
 /// it easier to automate the creation, management, and deployment of

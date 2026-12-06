@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2020_08_18.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Managed Grafana is a fully managed and secure data visualization
 /// service that you can use to instantly query, correlate, and visualize

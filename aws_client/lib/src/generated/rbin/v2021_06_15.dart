@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2021_06_15.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// This is the <i>Recycle Bin API Reference</i>. This documentation provides
 /// descriptions and syntax for each of the actions and data types in Recycle

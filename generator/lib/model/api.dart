@@ -38,6 +38,9 @@ class Api {
       e.value.api = this;
       e.value.initReferences();
     }
+    for (var o in operations.values) {
+      o.takeLengthFromBody();
+    }
     // markUsed traverses the graph, so all initReferences must run first.
     for (var s in shapes.values) {
       if (s.exception) {
@@ -45,6 +48,14 @@ class Api {
       }
     }
   }
+
+  late final Set<String> _outputShapes = {
+    for (final o in operations.values)
+      if (o.output?.shape case final shape?) shape,
+  };
+
+  /// Whether [shape] is what an operation returns.
+  bool isOutput(Shape shape) => _outputShapes.contains(shape.name);
 
   bool get usesQueryProtocol => metadata.protocol == 'query';
 

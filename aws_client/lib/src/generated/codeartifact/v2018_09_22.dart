@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2018_09_22.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// CodeArtifact is a fully managed artifact repository compatible with
 /// language-native package managers and build tools such as npm, Apache Maven,
@@ -3153,7 +3158,7 @@ class Codeartifact {
   ///
   /// Valid values: <code>unfinished</code>
   Future<PublishPackageVersionResult> publishPackageVersion({
-    required Stream<List<int>> assetContent,
+    required _s.AwsBody assetContent,
     required String assetName,
     required String assetSHA256,
     required String domain,
@@ -4460,7 +4465,7 @@ class GetDomainPermissionsPolicyResult {
 /// @nodoc
 class GetPackageVersionAssetResult {
   /// The binary file, or asset, that is downloaded.
-  final Stream<List<int>>? asset;
+  final _s.ByteStream? asset;
 
   /// The name of the asset that is downloaded.
   final String? assetName;

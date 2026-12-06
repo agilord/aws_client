@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2022_09_27.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Route 53 Global Resolver is a global, internet-accessible DNS
 /// resolver that enables customers to resolve and forward traffic for both

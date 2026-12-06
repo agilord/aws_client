@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2023_01_25.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// The AWS Marketplace Deployment Service supports the Quick Launch experience,
 /// which is a deployment option for software as a service (SaaS) products.

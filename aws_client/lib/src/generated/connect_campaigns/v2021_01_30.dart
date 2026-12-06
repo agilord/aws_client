@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2021_01_30.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Provide APIs to create and manage Amazon Connect Campaigns.
 class ConnectCampaigns {

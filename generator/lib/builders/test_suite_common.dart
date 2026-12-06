@@ -6,8 +6,7 @@ import 'library_builder.dart';
 void visitExpect(StringBuffer code, String memberTrail, Shape shape,
     Member? member, Object? results) {
   if (member != null && member.isStreamingBlob) {
-    final read =
-        'await ByteStream(${_removeTrailingMark(memberTrail)}!).toBytes()';
+    final read = 'await ${_removeTrailingMark(memberTrail)}!.toBytes()';
     code.writeln(results == null || results == ''
         ? 'expect($read, isEmpty);'
         : "expect($read, utf8.encode('$results'));");
@@ -110,7 +109,9 @@ String buildParameters(Shape? shape, Member? member, Object? params,
       return '${shape.className}.${toEnumerationFieldName('$params')}';
     } else if (shape.type == 'blob' && params is String) {
       final bytes = "Uint8List.fromList('$params'.codeUnits)";
-      return (member?.isStreamingBlob ?? false) ? 'Stream.value($bytes)' : bytes;
+      return (member?.isStreamingBlob ?? false)
+          ? 'AwsBody.bytes($bytes)'
+          : bytes;
     } else if (shape.type == 'timestamp') {
       return 'DateTime.fromMillisecondsSinceEpoch($params * 1000)';
     } else if (_specialFloatLiteral(shape, params) case final literal?) {

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2015_12_08.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// You can use Certificate Manager (ACM) to manage SSL/TLS certificates for
 /// your Amazon Web Services-based websites and applications. For more

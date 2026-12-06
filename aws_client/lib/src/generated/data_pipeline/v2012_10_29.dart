@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2012_10_29.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// AWS Data Pipeline configures and manages a data-driven workflow called a
 /// pipeline. AWS Data Pipeline handles the details of scheduling and ensuring

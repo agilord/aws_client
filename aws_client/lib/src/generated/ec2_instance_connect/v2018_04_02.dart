@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2018_04_02.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// This is the <i> Amazon EC2 Instance Connect API Reference</i>. It provides
 /// descriptions, syntax, and usage examples for each of the actions for Amazon

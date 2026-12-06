@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2010_05_08.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Identity and Access Management (IAM) is a web service for securely
 /// controlling access to Amazon Web Services services. With IAM, you can

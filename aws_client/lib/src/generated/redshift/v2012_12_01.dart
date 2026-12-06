@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2012_12_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// This is an interface reference for Amazon Redshift. It contains
 /// documentation for one of the programming or command line interfaces you can

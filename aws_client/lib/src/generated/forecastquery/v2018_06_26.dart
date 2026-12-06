@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2018_06_26.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Provides APIs for creating and managing Amazon Forecast resources.
 class Forecastquery {

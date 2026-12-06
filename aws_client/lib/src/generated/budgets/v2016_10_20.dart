@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2016_10_20.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Use the Amazon Web Services Budgets API to plan your service usage, service
 /// costs, and instance reservations. This API reference provides descriptions,

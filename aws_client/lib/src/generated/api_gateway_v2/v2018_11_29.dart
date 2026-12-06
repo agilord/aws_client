@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2018_11_29.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon API Gateway V2
 class ApiGatewayV2 {

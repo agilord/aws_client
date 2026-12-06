@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2016_11_28.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// <note>
 /// This is <b>AWS WAF Classic Regional</b> documentation. For more information,

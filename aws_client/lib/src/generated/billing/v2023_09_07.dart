@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2023_09_07.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// You can use the Billing API to programatically list the billing views
 /// available to you for a given time period. A billing view represents a set of

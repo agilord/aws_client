@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2018_06_27.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Textract detects and analyzes text in documents and converts it into
 /// machine-readable text. This is the API reference documentation for Amazon

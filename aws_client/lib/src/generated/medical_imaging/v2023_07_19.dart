@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2023_07_19.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// This is the <i>AWS HealthImaging API Reference</i>. For an introduction to
 /// the service, see <a
@@ -929,7 +934,7 @@ class GetDICOMImportJobResponse {
 /// @nodoc
 class GetImageFrameResponse {
   /// The blob containing the aggregated image frame information.
-  final Stream<List<int>> imageFrameBlob;
+  final _s.ByteStream imageFrameBlob;
 
   /// The format in which the image frame information is returned to the customer.
   /// Default is <code>application/octet-stream</code>.
@@ -1144,7 +1149,7 @@ class GetImageSetResponse {
 /// @nodoc
 class GetImageSetMetadataResponse {
   /// The blob containing the aggregated metadata information for the image set.
-  final Stream<List<int>> imageSetMetadataBlob;
+  final _s.ByteStream imageSetMetadataBlob;
 
   /// The compression format in which image set metadata attributes are returned.
   final String? contentEncoding;

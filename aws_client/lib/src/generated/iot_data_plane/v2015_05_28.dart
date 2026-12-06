@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2015_05_28.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// IoT data enables secure, bi-directional communication between
 /// Internet-connected things (such as sensors, actuators, embedded devices, or

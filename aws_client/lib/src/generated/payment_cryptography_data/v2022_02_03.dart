@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2022_02_03.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// You use the Amazon Web Services Payment Cryptography Data Plane to manage
 /// how encryption keys are used for payment-related transaction processing and

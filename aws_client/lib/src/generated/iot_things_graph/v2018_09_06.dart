@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2018_09_06.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// AWS IoT Things Graph provides an integrated set of tools that enable
 /// developers to connect devices and services that use different standards,

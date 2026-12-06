@@ -1,10 +1,11 @@
 export 'package:collection/collection.dart' show IterableNullableExtension;
-export 'package:http/http.dart' show Client;
+export 'package:http/http.dart' show ByteStream, Client;
 export 'package:xml/xml.dart'
     show XmlElement, XmlAttribute, XmlFindExtension, XmlName, XmlNode;
 
 export 'src/credentials.dart';
 export 'src/model/shape.dart';
+export 'src/protocol/aws_body.dart' show AwsBody;
 export 'src/protocol/ec2.dart';
 export 'src/protocol/endpoint.dart'
     show

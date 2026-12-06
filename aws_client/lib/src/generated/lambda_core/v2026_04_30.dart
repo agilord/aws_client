@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2026_04_30.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// AWS Lambda Core is a set of APIs for managing shared infrastructure
 /// resources used by AWS Lambda. The Lambda Core API provides operations for

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_11_27.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Comprehend is an Amazon Web Services service for gaining insight into
 /// the content of documents. Use these actions to determine the topics

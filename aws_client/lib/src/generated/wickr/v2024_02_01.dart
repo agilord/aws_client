@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2024_02_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Welcome to the <i>Amazon Web Services Wickr API Reference</i>.
 ///

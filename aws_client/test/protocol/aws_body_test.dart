@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:aws_client/src/shared/src/credentials.dart';
+import 'package:aws_client/src/shared/src/protocol/aws_body.dart';
 import 'package:aws_client/src/shared/src/protocol/endpoint.dart';
 import 'package:aws_client/src/shared/src/protocol/rest_json.dart';
 import 'package:aws_client/src/shared/src/protocol/rest_xml.dart';
@@ -24,83 +25,45 @@ void main() {
         retryOptions: RetryOptions(sleeper: (_) async {}),
       );
 
-  group('a stream the service takes unhashed', () {
+  Future<void> send(
+    Client client,
+    AwsBody body, {
+    bool unsignedPayload = true,
+    bool requiresLength = true,
+  }) =>
+      restXml(client).sendRaw(
+        method: 'PUT',
+        requestUri: '/bucket/key',
+        exceptionFnMap: {},
+        payload: body,
+        unsignedPayload: unsignedPayload,
+        requiresLength: requiresLength,
+      );
+
+  group('AwsBody.stream', () {
     test('is signed UNSIGNED-PAYLOAD and read only as it is sent', () async {
       final source = _WatchedStream(body);
       final client = _RecordingClient(onSend: () {
         expect(source.listened, isFalse,
             reason: 'nothing reads the body before the client sends it');
       });
-      await restXml(client).sendRaw(
-        method: 'PUT',
-        requestUri: '/bucket/key',
-        exceptionFnMap: {},
-        headers: {'Content-Length': '${body.length}'},
-        payload: source.stream,
-        unsignedPayload: true,
-        requiresLength: true,
-      );
+      await send(client, AwsBody.stream(source.stream, length: body.length));
       final sent = client.requests.single;
       expect(sent.headers['x-amz-content-sha256'], 'UNSIGNED-PAYLOAD');
       expect(sent.contentLength, body.length);
       expect(client.bodies.single, body);
     });
 
-    test('is sent chunked when the operation needs no length', () async {
-      final client = _RecordingClient();
-      await restXml(client).sendRaw(
-        method: 'PUT',
-        requestUri: '/bucket/key',
-        exceptionFnMap: {},
-        payload: Stream.value(body),
-        unsignedPayload: true,
-      );
-      final sent = client.requests.single;
-      expect(sent.headers['x-amz-content-sha256'], 'UNSIGNED-PAYLOAD');
-      expect(sent.contentLength, isNull);
-      expect(client.bodies.single, body);
-    });
-
     test('is tried once, since it cannot be read again', () async {
       final client = _RecordingClient(status: 503);
       await expectLater(
-        restXml(client).sendRaw(
-          method: 'PUT',
-          requestUri: '/bucket/key',
-          exceptionFnMap: {},
-          headers: {'Content-Length': '${body.length}'},
-          payload: Stream.value(body),
-          unsignedPayload: true,
-          requiresLength: true,
-        ),
+        send(client, AwsBody.stream(Stream.value(body), length: body.length)),
         throwsA(anything),
       );
       expect(client.requests, hasLength(1));
     });
-  });
 
-  group('a stream read whole first', () {
-    test('when the operation requires a length it was not given', () async {
-      final client = _RecordingClient(status: 503);
-      await expectLater(
-        restXml(client).sendRaw(
-          method: 'PUT',
-          requestUri: '/bucket/key',
-          exceptionFnMap: {},
-          payload: Stream.value(body),
-          unsignedPayload: true,
-          requiresLength: true,
-        ),
-        throwsA(anything),
-      );
-      expect(client.requests.first.headers['x-amz-content-sha256'],
-          sha256.convert(body).toString());
-      expect(client.requests.first.contentLength, body.length);
-      expect(client.requests, hasLength(3),
-          reason: 'bytes held whole are tried again');
-    });
-
-    test('when the service must hash the body', () async {
+    test('is read whole where the service must hash it', () async {
       final client = _RecordingClient();
       await RestJsonProtocol(
         client: client,
@@ -112,7 +75,7 @@ void main() {
         method: 'POST',
         requestUri: '/-/vaults/v/archives',
         exceptionFnMap: {},
-        payload: Stream.value(body),
+        payload: AwsBody.stream(Stream.value(body), length: body.length),
       );
       final sent = client.requests.single;
       expect(sent.headers['x-amz-content-sha256'],
@@ -122,7 +85,38 @@ void main() {
     });
   });
 
-  test('rest-json sends an unhashed stream as it is read', () async {
+  group('AwsBody.chunked', () {
+    test('is sent chunked where the service takes it', () async {
+      final client = _RecordingClient();
+      await send(client, AwsBody.chunked(Stream.value(body)),
+          requiresLength: false);
+      final sent = client.requests.single;
+      expect(sent.headers['x-amz-content-sha256'], 'UNSIGNED-PAYLOAD');
+      expect(sent.contentLength, isNull);
+      expect(client.bodies.single, body);
+    });
+
+    test('is refused before anything is sent where the length is needed',
+        () async {
+      final client = _RecordingClient();
+      await expectLater(
+        send(client, AwsBody.chunked(Stream.value(body))),
+        throwsArgumentError,
+      );
+      expect(client.requests, isEmpty);
+    });
+  });
+
+  test('AwsBody.bytes is hashed, and tried again', () async {
+    final client = _RecordingClient(status: 503);
+    await expectLater(send(client, AwsBody.bytes(body)), throwsA(anything));
+    expect(client.requests, hasLength(3));
+    expect(client.requests.first.headers['x-amz-content-sha256'],
+        sha256.convert(body).toString());
+    expect(client.requests.first.contentLength, body.length);
+  });
+
+  test('rest-json sends a stream as it is read', () async {
     final source = _WatchedStream(body);
     final client = _RecordingClient(onSend: () {
       expect(source.listened, isFalse);
@@ -137,7 +131,7 @@ void main() {
       method: 'PUT',
       requestUri: '/path',
       exceptionFnMap: {},
-      payload: source.stream,
+      payload: AwsBody.chunked(source.stream),
       unsignedPayload: true,
     );
     final sent = client.requests.single;

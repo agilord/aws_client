@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_10_15.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// The Amazon Web Services Price List API is a centralized and convenient way
 /// to programmatically query Amazon Web Services for services, products, and

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2019_05_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// The WorkMail Message Flow API provides access to email messages as they are
 /// being sent and received by a WorkMail organization.
@@ -136,7 +141,7 @@ class WorkMailMessageFlow {
 /// @nodoc
 class GetRawMessageContentResponse {
   /// The raw content of the email message, in MIME format.
-  final Stream<List<int>> messageContent;
+  final _s.ByteStream messageContent;
 
   GetRawMessageContentResponse({
     required this.messageContent,

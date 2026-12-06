@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_11_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Elastic Kubernetes Service (Amazon EKS) is a managed service that
 /// makes it easy for you to run Kubernetes on Amazon Web Services without

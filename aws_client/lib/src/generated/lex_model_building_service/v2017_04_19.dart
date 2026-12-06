@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_04_19.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Lex is an AWS service for building conversational voice and text
 /// interfaces. Use these actions to create, update, and delete conversational

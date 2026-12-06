@@ -59,7 +59,7 @@ import '$sharedLibraryPath/shared.dart'
     buf.writeln("import '${api.fileBasename}.endpoints.dart' as _endpoints;");
   }
   buf.writeln("export '$sharedLibraryPath/shared.dart' "
-      'show AwsClientCredentials, AwsException, GenericAwsException, '
+      'show AwsBody, AwsClientCredentials, AwsException, GenericAwsException, '
       'RetryOptions;\n');
 
   final body = StringBuffer()
@@ -137,7 +137,7 @@ ${builder.constructor()}
         write('required ');
       }
       final typeOptional = member.isRequired ? '' : '?';
-      write('${member.dartType}$typeOptional ${member.fieldName}, ');
+      write('${member.parameterDartType}$typeOptional ${member.fieldName}, ');
       member.shapeClass!.markUsed(true);
     }
 

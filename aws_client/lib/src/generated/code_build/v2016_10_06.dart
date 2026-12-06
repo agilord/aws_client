@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2016_10_06.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// CodeBuild is a fully managed build service in the cloud. CodeBuild compiles
 /// your source code, runs unit tests, and produces artifacts that are ready to

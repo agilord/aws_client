@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_06_07.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// AWS IoT Greengrass seamlessly extends AWS onto physical devices so they can
 /// act locally on the data they generate, while still using the cloud for

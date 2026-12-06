@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2019_11_02.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// You can use the Amazon Elastic Block Store (Amazon EBS) direct APIs to
 /// create Amazon EBS snapshots, write data directly to your snapshots, read
@@ -488,7 +493,7 @@ class Ebs {
   /// Parameter [progress] :
   /// The progress of the write process, as a percentage.
   Future<PutSnapshotBlockResponse> putSnapshotBlock({
-    required Stream<List<int>> blockData,
+    required _s.AwsBody blockData,
     required int blockIndex,
     required String checksum,
     required ChecksumAlgorithm checksumAlgorithm,
@@ -738,7 +743,7 @@ class CompleteSnapshotResponse {
 /// @nodoc
 class GetSnapshotBlockResponse {
   /// The data content of the block.
-  final Stream<List<int>>? blockData;
+  final _s.ByteStream? blockData;
 
   /// The checksum generated for the block, which is Base64 encoded.
   final String? checksum;

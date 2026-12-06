@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2023_11_26.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// The Amazon EKS Auth API and the <code>AssumeRoleForPodIdentity</code> action
 /// are only used by the EKS Pod Identity Agent.

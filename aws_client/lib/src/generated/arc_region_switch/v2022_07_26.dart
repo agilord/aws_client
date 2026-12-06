@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2022_07_26.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Application Recovery Controller (ARC) Region switch helps you to
 /// quickly and reliably shift traffic away from an impaired Amazon Web Services

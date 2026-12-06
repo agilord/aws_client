@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2022_06_23.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// This is the <i>Amazon Web Services B2B Data Interchange API Reference</i>.
 /// It provides descriptions, API request parameters, and the XML response for

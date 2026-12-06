@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_09_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// An AWS Elemental MediaStore container is a namespace that holds folders and
 /// objects. You use a container endpoint to create, read, and delete objects.

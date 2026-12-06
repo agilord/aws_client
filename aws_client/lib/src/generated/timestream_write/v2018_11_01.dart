@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2018_11_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Timestream is a fast, scalable, fully managed time-series database
 /// service that makes it easy to store and analyze trillions of time-series

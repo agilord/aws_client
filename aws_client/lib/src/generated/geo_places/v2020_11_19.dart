@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2020_11_19.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// The Places API enables powerful location search and geocoding capabilities
 /// for your applications, offering global coverage with rich, detailed

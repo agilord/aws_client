@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2025_08_22.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// The Nova Act service provides a REST API for managing AI-powered workflow
 /// automation. It enables users to create workflow definitions, execute

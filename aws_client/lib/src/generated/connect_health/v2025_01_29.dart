@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2025_01_29.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Connect Health is an AI-powered healthcare service built on Amazon
 /// Connect. It provides pre-built agents that automate patient engagement

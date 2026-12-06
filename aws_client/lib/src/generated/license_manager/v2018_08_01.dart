@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2018_08_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// License Manager makes it easier to manage licenses from software vendors
 /// across multiple Amazon Web Services accounts and on-premises servers.

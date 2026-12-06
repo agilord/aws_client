@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2012_06_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Glacier (Glacier) is a storage solution for "cold data."
 ///
@@ -2050,7 +2055,7 @@ class Glacier {
     required String accountId,
     required String vaultName,
     String? archiveDescription,
-    Stream<List<int>>? body,
+    _s.AwsBody? body,
     String? checksum,
   }) async {
     final headers = <String, String>{
@@ -2166,7 +2171,7 @@ class Glacier {
     required String accountId,
     required String uploadId,
     required String vaultName,
-    Stream<List<int>>? body,
+    _s.AwsBody? body,
     String? checksum,
     String? range,
   }) async {
@@ -2575,7 +2580,7 @@ class GetJobOutputOutput {
   final String? archiveDescription;
 
   /// The job data, either archive data or inventory data.
-  final Stream<List<int>>? body;
+  final _s.ByteStream? body;
 
   /// The checksum of the data in the response. This header is returned only when
   /// retrieving the output for an archive retrieval job. Furthermore, this header

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2015_12_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// A load balancer distributes incoming traffic across targets, such as your
 /// EC2 instances. This enables you to increase the availability of your

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2024_07_26.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Managed Workflows for Apache Airflow Serverless provides a managed
 /// workflow orchestration platform for running Apache Airflow workflows in a

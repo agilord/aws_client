@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2019_12_04.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Kinesis Video Streams Signaling Service is a intermediate service that
 /// establishes a communication channel for discovering peers, transmitting

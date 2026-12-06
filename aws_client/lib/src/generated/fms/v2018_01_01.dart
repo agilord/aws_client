@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2018_01_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// This is the <i>Firewall Manager API Reference</i>. This guide is for
 /// developers who need detailed information about the Firewall Manager API

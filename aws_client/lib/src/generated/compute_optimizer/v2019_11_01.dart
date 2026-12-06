@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2019_11_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Compute Optimizer is a service that analyzes the configuration and
 /// utilization metrics of your Amazon Web Services compute resources, such as

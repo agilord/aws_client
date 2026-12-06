@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2025_03_03.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Managed integrations is a feature of AWS IoT Device Management that enables
 /// developers to quickly build innovative IoT solutions. Customers can use

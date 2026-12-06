@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_09_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// An AWS Elemental MediaStore asset is an object, similar to an object in the
 /// Amazon S3 service. Objects are the fundamental entities that are stored in
@@ -322,7 +327,7 @@ class MediaStoreData {
   /// To use this header, you must also set the HTTP
   /// <code>Transfer-Encoding</code> header to <code>chunked</code>.
   Future<PutObjectResponse> putObject({
-    required Stream<List<int>> body,
+    required _s.AwsBody body,
     required String path,
     String? cacheControl,
     String? contentType,
@@ -409,7 +414,7 @@ class GetObjectResponse {
   final int statusCode;
 
   /// The bytes of the object.
-  final Stream<List<int>>? body;
+  final _s.ByteStream? body;
 
   /// An optional <code>CacheControl</code> header that allows the caller to
   /// control the object's cache behavior. Headers can be passed in as specified

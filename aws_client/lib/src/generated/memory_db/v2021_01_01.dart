@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2021_01_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// MemoryDB is a fully managed, Redis OSS-compatible, in-memory database that
 /// delivers ultra-fast performance and Multi-AZ durability for modern

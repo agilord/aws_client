@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2016_08_10.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Using Batch, you can run batch computing workloads on the Amazon Web
 /// Services Cloud. Batch computing is a common means for developers,

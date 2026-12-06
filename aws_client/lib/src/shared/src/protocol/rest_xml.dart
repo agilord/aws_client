@@ -4,12 +4,12 @@ import 'package:http/http.dart';
 import 'package:xml/xml.dart';
 
 import '../credentials.dart';
+import 'aws_body.dart';
 import 'default_credentials.dart';
 import 'endpoint.dart';
 import 'retry.dart';
 import 'shared.dart';
 import 'sign.dart';
-import 'streamed_body.dart';
 
 class RestXmlProtocol {
   final Client _client;
@@ -83,15 +83,12 @@ class RestXmlProtocol {
     Endpoint? endpoint,
     String? hostPrefix,
   }) async {
-    if (payload is Stream<List<int>> &&
-        !sendsAsRead(payload, headers,
-            unsignedPayload: unsignedPayload, requiresLength: requiresLength)) {
-      payload = await ByteStream(payload).toBytes();
+    if (payload is AwsBody) {
+      payload = await payloadOf(payload,
+          unsignedPayload: unsignedPayload, requiresLength: requiresLength);
     }
     return sendWithRetry(
-      options: payload is Stream<List<int>>
-          ? RetryOptions.disabled()
-          : _retryOptions,
+      options: payload is AwsBody ? RetryOptions.disabled() : _retryOptions,
       attempt: () async {
         // Rebuilt and re-signed on every attempt so retries carry a fresh
         // timestamp and signature.
@@ -179,7 +176,10 @@ class RestXmlProtocol {
       rq.body = payload;
     } else if (payload is Uint8List) {
       rq.bodyBytes = payload;
-    } else if (payload is Stream<List<int>>) {
+    } else if (payload is AwsBody) {
+      if (payload.length case final length?) {
+        rq.headers['content-length'] = '$length';
+      }
       rq.headers['x-amz-content-sha256'] = unsignedPayloadHash;
     } else if (payload != null) {
       throw UnimplementedError(
@@ -200,7 +200,7 @@ class RestXmlProtocol {
       );
     }
 
-    return payload is Stream<List<int>> ? withStreamedBody(rq, payload) : rq;
+    return payload is AwsBody ? withStreamedBody(rq, payload) : rq;
   }
 
   void close() {

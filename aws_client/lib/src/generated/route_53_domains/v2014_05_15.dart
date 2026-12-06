@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2014_05_15.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Route 53 API actions let you register domain names and perform
 /// related operations.

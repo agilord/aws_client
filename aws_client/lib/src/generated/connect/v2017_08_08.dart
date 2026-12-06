@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_08_08.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// <note>
 /// Amazon Connect now refers to a portfolio of agentic solutions for business

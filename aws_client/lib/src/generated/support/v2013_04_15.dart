@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2013_04_15.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// The <i>Amazon Web Services Support API Reference</i> is intended for
 /// programmers who need detailed information about the Amazon Web Services

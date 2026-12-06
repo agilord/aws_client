@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2020_08_07.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// This section contains documentation for the Amazon Lex V2 Runtime V2 API
 /// operations.
@@ -547,7 +552,7 @@ class LexRuntimeV2 {
     required String localeId,
     required String requestContentType,
     required String sessionId,
-    Stream<List<int>>? inputStream,
+    _s.AwsBody? inputStream,
     String? requestAttributes,
     String? responseContentType,
     String? sessionState,
@@ -966,7 +971,7 @@ class GetSessionResponse {
 class PutSessionResponse {
   /// If the requested content type was audio, the audio version of the message to
   /// convey to the user.
-  final Stream<List<int>>? audioStream;
+  final _s.ByteStream? audioStream;
 
   /// The type of response. Same as the type specified in the
   /// <code>responseContentType</code> field in the request.
@@ -1151,7 +1156,7 @@ class RecognizeUtteranceResponse {
   /// example: Suppose that the Lambda function successfully fulfilled the intent,
   /// and sent a message to convey to the user. Then Amazon Lex V2 sends that
   /// message in the response.
-  final Stream<List<int>>? audioStream;
+  final _s.ByteStream? audioStream;
 
   /// Content type as specified in the <code>responseContentType</code> in the
   /// request.

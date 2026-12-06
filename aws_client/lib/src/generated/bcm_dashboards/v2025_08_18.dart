@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2025_08_18.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Web Services Billing and Cost Management Dashboards is a service that
 /// enables you to create, manage, and share dashboards that combine multiple

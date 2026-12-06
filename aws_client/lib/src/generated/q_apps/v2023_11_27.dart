@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2023_11_27.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// The Amazon Q Apps feature capability within Amazon Q Business allows web
 /// experience users to create lightweight, purpose-built AI apps to fulfill

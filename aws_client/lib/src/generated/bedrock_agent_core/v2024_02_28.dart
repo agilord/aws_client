@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2024_02_28.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Welcome to the Amazon Bedrock AgentCore Data Plane API reference. Data Plane
 /// actions process and handle data or workloads within Amazon Web Services
@@ -4417,7 +4422,7 @@ class InvokeAgentRuntimeResponse {
   /// the specific agent configuration and the requested accept type. For most
   /// agents, this is a JSON object containing the agent's response to the user's
   /// request.
-  final Stream<List<int>>? response;
+  final _s.ByteStream? response;
 
   /// The identifier of the runtime session.
   final String? runtimeSessionId;

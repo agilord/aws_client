@@ -87,21 +87,29 @@ class Operation {
   /// services on those modeled `v4-unsigned-body`.
   bool get takesUnsignedPayload {
     if (_streamingInputPayload == null) return false;
-    final signingName =
-        api.metadata.signingName ?? api.metadata.endpointPrefix;
+    final signingName = api.metadata.signingName ?? api.metadata.endpointPrefix;
     return authtype == 'v4-unsigned-body' || signingName == 's3';
   }
 
   /// Whether the input's streaming payload must be sent with its length: its
-  /// shape requires one, or the input has a `Content-Length` member to give
-  /// it.
-  bool get payloadRequiresLength {
+  /// shape requires one, or its input had a `Content-Length` member.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  bool payloadRequiresLength = false;
+
+  /// A streaming payload carries its own length (`AwsBody`): the input's
+  /// `Content-Length` member would say it twice, so it is dropped.
+  void takeLengthFromBody() {
     final payload = _streamingInputPayload;
-    if (payload == null) return false;
-    return payload.shapeClass!.requiresLength ||
-        input!.shapeClass!.members.any((m) =>
+    if (payload == null) return;
+    final shape = input!.shapeClass!;
+    final lengths = shape.members
+        .where((m) =>
             m.isHeader &&
-            (m.locationName ?? m.name).toLowerCase() == 'content-length');
+            (m.locationName ?? m.name).toLowerCase() == 'content-length')
+        .toList();
+    payloadRequiresLength =
+        payload.shapeClass!.requiresLength || lengths.isNotEmpty;
+    lengths.forEach(shape.removeMember);
   }
 
   String get returnType {

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2025_08_05.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Manages flat-rate pricing subscriptions for supported AWS services. Use this
 /// API to create, approve, update, and cancel subscriptions; associate and

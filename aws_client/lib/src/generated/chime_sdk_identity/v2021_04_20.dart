@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2021_04_20.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// The Amazon Chime SDK Identity APIs in this section allow software developers
 /// to create and manage unique instances of their messaging applications. These

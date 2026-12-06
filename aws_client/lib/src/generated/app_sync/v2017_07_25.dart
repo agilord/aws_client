@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_07_25.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// AppSync provides API actions for creating and interacting with data sources
 /// using GraphQL from your application.

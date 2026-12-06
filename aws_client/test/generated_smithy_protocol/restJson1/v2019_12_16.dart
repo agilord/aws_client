@@ -20,7 +20,12 @@ import 'package:aws_client/src/shared/shared.dart'
         timeStampFromJson;
 
 export 'package:aws_client/src/shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 class RestJsonProtocol {
   final _s.RestJsonProtocol _protocol;
@@ -1985,7 +1990,7 @@ class RestJsonProtocol {
   /// this example, no JSON document is synthesized because the payload is not a
   /// structure or a union type.
   Future<StreamingTraitsInputOutput> streamingTraits({
-    Stream<List<int>>? blob,
+    _s.AwsBody? blob,
     String? foo,
   }) async {
     final headers = <String, String>{
@@ -2008,7 +2013,7 @@ class RestJsonProtocol {
   /// length in the request body. In this example, no JSON document is
   /// synthesized because the payload is not a structure or a union type.
   Future<void> streamingTraitsRequireLength({
-    Stream<List<int>>? blob,
+    _s.AwsBody? blob,
     String? foo,
   }) async {
     final headers = <String, String>{
@@ -2028,7 +2033,7 @@ class RestJsonProtocol {
   /// body. This examples uses a `@mediaType` trait on the payload to force a
   /// custom content-type to be serialized.
   Future<StreamingTraitsWithMediaTypeInputOutput> streamingTraitsWithMediaType({
-    Stream<List<int>>? blob,
+    _s.AwsBody? blob,
     String? foo,
   }) async {
     final headers = <String, String>{
@@ -3692,7 +3697,7 @@ class SparseJsonMapsInputOutput {
 
 /// @nodoc
 class StreamingTraitsInputOutput {
-  final Stream<List<int>>? blob;
+  final _s.ByteStream? blob;
   final String? foo;
 
   StreamingTraitsInputOutput({
@@ -3709,7 +3714,7 @@ class StreamingTraitsInputOutput {
 
 /// @nodoc
 class StreamingTraitsWithMediaTypeInputOutput {
-  final Stream<List<int>>? blob;
+  final _s.ByteStream? blob;
   final String? foo;
 
   StreamingTraitsWithMediaTypeInputOutput({

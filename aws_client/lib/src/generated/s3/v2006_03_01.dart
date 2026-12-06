@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2006_03_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// <note>
 /// For information about using the Amazon S3 API—including authentication,
@@ -16353,11 +16358,6 @@ class S3 {
   /// Parameter [contentLanguage] :
   /// The language the content is in.
   ///
-  /// Parameter [contentLength] :
-  /// Size of the body in bytes. This parameter is useful when the size of the
-  /// body cannot be determined automatically. For more information, see <a
-  /// href="https://www.rfc-editor.org/rfc/rfc9110.html#name-content-length">https://www.rfc-editor.org/rfc/rfc9110.html#name-content-length</a>.
-  ///
   /// Parameter [contentMD5] :
   /// The Base64 encoded 128-bit <code>MD5</code> digest of the message (without
   /// the headers) according to RFC 1864. This header can be used as a message
@@ -16718,7 +16718,7 @@ class S3 {
     required String bucket,
     required String key,
     ObjectCannedACL? acl,
-    Stream<List<int>>? body,
+    _s.AwsBody? body,
     bool? bucketKeyEnabled,
     String? cacheControl,
     ChecksumAlgorithm? checksumAlgorithm,
@@ -16735,7 +16735,6 @@ class S3 {
     String? contentDisposition,
     String? contentEncoding,
     String? contentLanguage,
-    int? contentLength,
     String? contentMD5,
     String? contentType,
     String? expectedBucketOwner,
@@ -16794,7 +16793,6 @@ class S3 {
         'Content-Encoding': contentEncoding.toString(),
       if (contentLanguage != null)
         'Content-Language': contentLanguage.toString(),
-      if (contentLength != null) 'Content-Length': contentLength.toString(),
       if (contentMD5 != null) 'Content-MD5': contentMD5.toString(),
       if (contentType != null) 'Content-Type': contentType.toString(),
       if (expectedBucketOwner != null)
@@ -17390,7 +17388,7 @@ class S3 {
   /// The version ID of the object to attach the annotation to.
   Future<PutObjectAnnotationOutput> putObjectAnnotation({
     required String annotationName,
-    required Stream<List<int>> annotationPayload,
+    required _s.AwsBody annotationPayload,
     required String bucket,
     required String key,
     ChecksumAlgorithm? checksumAlgorithm,
@@ -19748,10 +19746,6 @@ class S3 {
   /// href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html">Checking
   /// object integrity</a> in the <i>Amazon S3 User Guide</i>.
   ///
-  /// Parameter [contentLength] :
-  /// Size of the body in bytes. This parameter is useful when the size of the
-  /// body cannot be determined automatically.
-  ///
   /// Parameter [contentMD5] :
   /// The Base64 encoded 128-bit MD5 digest of the part data. This parameter is
   /// auto-populated when using the command from the CLI. This parameter is
@@ -19796,7 +19790,7 @@ class S3 {
     required String key,
     required int partNumber,
     required String uploadId,
-    Stream<List<int>>? body,
+    _s.AwsBody? body,
     ChecksumAlgorithm? checksumAlgorithm,
     String? checksumCRC32,
     String? checksumCRC32C,
@@ -19808,7 +19802,6 @@ class S3 {
     String? checksumXXHASH128,
     String? checksumXXHASH3,
     String? checksumXXHASH64,
-    int? contentLength,
     String? contentMD5,
     String? expectedBucketOwner,
     RequestPayer? requestPayer,
@@ -19837,7 +19830,6 @@ class S3 {
         'x-amz-checksum-xxhash3': checksumXXHASH3.toString(),
       if (checksumXXHASH64 != null)
         'x-amz-checksum-xxhash64': checksumXXHASH64.toString(),
-      if (contentLength != null) 'Content-Length': contentLength.toString(),
       if (contentMD5 != null) 'Content-MD5': contentMD5.toString(),
       if (expectedBucketOwner != null)
         'x-amz-expected-bucket-owner': expectedBucketOwner.toString(),
@@ -20709,9 +20701,6 @@ class S3 {
   /// Parameter [contentLanguage] :
   /// The language the content is in.
   ///
-  /// Parameter [contentLength] :
-  /// The size of the content body in bytes.
-  ///
   /// Parameter [contentRange] :
   /// The portion of the object returned in the response.
   ///
@@ -20885,7 +20874,7 @@ class S3 {
     required String requestRoute,
     required String requestToken,
     String? acceptRanges,
-    Stream<List<int>>? body,
+    _s.AwsBody? body,
     bool? bucketKeyEnabled,
     String? cacheControl,
     String? checksumCRC32,
@@ -20901,7 +20890,6 @@ class S3 {
     String? contentDisposition,
     String? contentEncoding,
     String? contentLanguage,
-    int? contentLength,
     String? contentRange,
     String? contentType,
     bool? deleteMarker,
@@ -20967,7 +20955,6 @@ class S3 {
         'x-amz-fwd-header-Content-Encoding': contentEncoding.toString(),
       if (contentLanguage != null)
         'x-amz-fwd-header-Content-Language': contentLanguage.toString(),
-      if (contentLength != null) 'Content-Length': contentLength.toString(),
       if (contentRange != null)
         'x-amz-fwd-header-Content-Range': contentRange.toString(),
       if (contentType != null)
@@ -22301,7 +22288,7 @@ class GetObjectOutput {
   final String? acceptRanges;
 
   /// Object data.
-  final Stream<List<int>>? body;
+  final _s.ByteStream? body;
 
   /// Indicates whether the object uses an S3 Bucket Key for server-side
   /// encryption with Key Management Service (KMS) keys (SSE-KMS).
@@ -22691,7 +22678,7 @@ class GetObjectAclOutput {
 /// @nodoc
 class GetObjectAnnotationOutput {
   /// The annotation payload.
-  final Stream<List<int>>? annotationPayload;
+  final _s.ByteStream? annotationPayload;
 
   /// The CRC32 checksum of the annotation payload.
   final String? checksumCRC32;
@@ -22952,7 +22939,7 @@ class GetObjectTaggingOutput {
 /// @nodoc
 class GetObjectTorrentOutput {
   /// A Bencoded dictionary as defined by the BitTorrent specification
-  final Stream<List<int>>? body;
+  final _s.ByteStream? body;
   final RequestCharged? requestCharged;
 
   GetObjectTorrentOutput({

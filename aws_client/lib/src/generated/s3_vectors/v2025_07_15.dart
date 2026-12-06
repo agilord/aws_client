@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2025_07_15.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon S3 vector buckets are a bucket type to store and search vectors with
 /// sub-second search times. They are designed to provide dedicated API

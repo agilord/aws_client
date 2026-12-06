@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2018_11_15.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Backup is a unified backup service designed to protect Amazon Web Services
 /// services and their associated data. Backup simplifies the creation,
