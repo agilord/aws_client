@@ -4,8 +4,7 @@
 
 - **Breaking:** S3 objects and other streaming bodies no longer have to fit
   in memory.
-  - Uploads take an `AwsRequestBody`, written here with Dart 3.10's dot
-    shorthands (`AwsRequestBody.bytes(bytes)` before 3.10):
+  - Uploads take an `AwsRequestBody`:
     ```dart
     // Bytes you already have
     await s3.putObject(bucket: bucket, key: key, body: .bytes(bytes));
