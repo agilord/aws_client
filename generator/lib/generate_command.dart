@@ -290,7 +290,7 @@ export 'src/credential_providers/aws_credential_providers.dart';
   Future<void> _generateTestSuite() async {
     final testDir = '$_packageDir/test/fixtures';
     final generatedDir = Directory('$_packageDir/test/generated');
-    const protocols = {'json', 'query', 'rest-json', 'rest-xml'};
+    const protocols = {'json', 'query', 'ec2', 'rest-json', 'rest-xml'};
     if (generatedDir.existsSync()) {
       generatedDir.deleteSync(recursive: true);
     }

@@ -255,7 +255,7 @@
         "type": "list",
         "member": {
           "shape": "StringType",
-          "LocationName": "item"
+          "locationName": "item"
         }
       },
       "StringType": {
@@ -305,7 +305,7 @@
         "type": "list",
         "member": {
           "shape": "StringType",
-          "LocationName": "item"
+          "locationName": "item"
         }
       },
       "StringType": {

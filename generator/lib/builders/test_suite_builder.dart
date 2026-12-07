@@ -44,7 +44,7 @@ void _writeTestCase(
   if (request != null) {
     if (request.body != null) {
       var equalType = 'Json';
-      if (api.usesQueryProtocol) {
+      if (api.usesQueryProtocol || api.usesEc2Protocol) {
         equalType = 'Query';
       } else if (api.usesRestXmlProtocol) {
         equalType = 'Xml';
@@ -81,7 +81,9 @@ void _writeTestCase(
   if (body != null) {
     bodyResponse = "r'''$body'''";
   } else {
-    if (api.usesRestXmlProtocol || api.usesQueryProtocol) {
+    if (api.usesRestXmlProtocol ||
+        api.usesQueryProtocol ||
+        api.usesEc2Protocol) {
       bodyResponse = "'<Response></Response>'";
     } else {
       bodyResponse = "'{}'";

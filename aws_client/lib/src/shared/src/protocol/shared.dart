@@ -423,8 +423,9 @@ Never throwException(StreamedResponse rs, String body,
   throw attachResponseMeta(exception, rs);
 }
 
-/// Throws the exception for an XML error response: either
-/// `<ErrorResponse><Error>...</Error></ErrorResponse>` or a bare `<Error>`.
+/// Throws the exception for an XML error response:
+/// `<ErrorResponse><Error>...</Error></ErrorResponse>`, a bare `<Error>`, or
+/// EC2's `<Response><Errors><Error>...</Error></Errors></Response>`.
 ///
 /// A body that is empty, is not XML or has another shape (such as a proxy's
 /// HTML error page) falls back to [throwException], so the exception still
@@ -452,9 +453,19 @@ Never throwXmlException(
         : GenericAwsException(type: type, code: code, message: message);
     throw attachResponseMeta(exception, rs);
   }
-  if (elem?.name.local == 'Error') {
-    final code = elem!.findElements('Code').firstOrNull?.innerText ?? '';
-    final message = elem.findElements('Message').firstOrNull?.innerText ?? '';
+  final error = switch (elem?.name.local) {
+    'Error' => elem,
+    // EC2: <Response><Errors><Error>…</Error></Errors><RequestID/></Response>
+    'Response' => elem!
+        .findElements('Errors')
+        .firstOrNull
+        ?.findElements('Error')
+        .firstOrNull,
+    _ => null,
+  };
+  if (error != null) {
+    final code = error.findElements('Code').firstOrNull?.innerText ?? '';
+    final message = error.findElements('Message').firstOrNull?.innerText ?? '';
     final fn = lookupExceptionFn(exceptionFnMap, code);
     final exception = fn != null
         ? fn('', message)

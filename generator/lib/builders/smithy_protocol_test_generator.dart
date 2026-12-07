@@ -40,6 +40,7 @@ Future<void> generateSmithyProtocolTests({
     'restJson1',
     'restXml',
     'awsQuery',
+    'ec2Query',
   ];
 
   final emittedIds = <String>{};

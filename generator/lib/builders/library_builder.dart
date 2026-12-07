@@ -79,9 +79,7 @@ class ${api.metadata.className} {
 ${builder.constructor()}
 ''');
 
-    // TODO: remove when EC2 protocol is actually used and implements close()
-    if (!api.usesEc2Protocol) {
-      writeln('''
+    writeln('''
     /// Closes the internal HTTP client if none was provided at creation.
     /// If a client was passed as a constructor argument, this becomes a noop. 
     ///
@@ -91,7 +89,6 @@ ${builder.constructor()}
       _protocol.close();
     }
     ''');
-    }
 
     for (var op in api.operations.values) {
       putOperation(api, op, builder);
@@ -349,18 +346,23 @@ ${builder.constructor()}
         writeln('}');
       }
 
-      if (shape.isUsedInInput && shape.api.usesQueryProtocol) {
+      final ec2 = shape.api.usesEc2Protocol;
+      if (shape.isUsedInInput && (shape.api.usesQueryProtocol || ec2)) {
         writeln('\n\n  Map<String, String> toQueryMap() {');
         for (var member in shape.members) {
           writeln('final ${member.fieldName} = this.${member.fieldName};');
         }
         writeln('return {');
         for (var member in shape.members.where((m) => m.isBody)) {
-          final lastName = member.locationName ??
-              member.shapeClass?.member?.locationName ??
-              member.name;
-          for (var line in queryLines(member.fieldName,
-              member: member, prefixes: [lastName])) {
+          final lines = ec2
+              ? ec2QueryLines(member.fieldName,
+                  member: member, prefixes: [ec2QueryName(member)])
+              : queryLines(member.fieldName, member: member, prefixes: [
+                  member.locationName ??
+                      member.shapeClass?.member?.locationName ??
+                      member.name
+                ]);
+          for (var line in lines) {
             writeln(line);
           }
         }

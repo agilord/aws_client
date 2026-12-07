@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.1
+
+- Added Amazon EC2 (`package:aws_client/ec2.dart`).
+
 ## 0.12.0
 
 - **Breaking:** streaming bodies, such as S3 objects, are streams instead of
