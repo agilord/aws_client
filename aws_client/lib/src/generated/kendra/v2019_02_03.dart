@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2019_02_03.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Kendra is a service for indexing large document sets.
 class Kendra {

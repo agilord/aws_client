@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2020_08_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Managed Service for Prometheus is a serverless, Prometheus-compatible
 /// monitoring service for container metrics that makes it easier to securely

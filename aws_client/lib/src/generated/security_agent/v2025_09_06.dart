@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2025_09_06.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// AWS Security Agent is a frontier agent that proactively secures your
 /// applications throughout the development lifecycle. It conducts automated

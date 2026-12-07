@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2021_09_27.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Connect Voice ID provides real-time caller authentication and fraud
 /// risk detection, which make voice interactions in contact centers more secure

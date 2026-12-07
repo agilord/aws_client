@@ -2,6 +2,26 @@
 
 ## 0.12.0
 
+- **Breaking:** streaming bodies, such as S3 objects, are streams instead of
+  `Uint8List`, so they no longer have to fit in memory:
+  ```dart
+  await s3.putObject(bucket: bucket, key: key, body: .bytes(bytes));
+  await s3.putObject(
+    bucket: bucket,
+    key: key,
+    body: .stream(file.openRead(), length: file.lengthSync()),
+  );
+
+  final object = await s3.getObject(bucket: bucket, key: key);
+  final bytes = await object.body!.toBytes();
+  ```
+- **Breaking:** S3's `putObject`, `uploadPart` and `writeGetObjectResponse` no
+  longer take `contentLength`: the body has it.
+- A `.stream` body is sent once, without retries.
+- `.chunked(stream)` sends a stream of unknown length, where the service
+  accepts one (Lex, MediaStore).
+- Read a downloaded body to the end, or cancel it, to free its connection.
+- Signing hashes a body once instead of twice.
 - **Breaking:** removed the dated service libraries such as
   `package:aws_client/s3_2006_03_01.dart`. Since 0.9.0 every service has a
   single API version, so each one duplicated its undated library: import
@@ -9,8 +29,9 @@
 - Added `package:aws_client/aws_client.dart`, one import for the credentials,
   credential providers, retry options and base exceptions shared by every
   service.
-- Both changes shorten pub.dev's analysis of the package, which was running
-  out of time and left it with no pub points.
+- Removing the dated libraries and adding `aws_client.dart` shorten pub.dev's
+  analysis of the package, which was running out of time and left it with no
+  pub points.
 
 ## 0.11.1
 

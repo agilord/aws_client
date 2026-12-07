@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2019_11_02.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// You can use the Amazon Elastic Block Store (Amazon EBS) direct APIs to
 /// create Amazon EBS snapshots, write data directly to your snapshots, read
@@ -234,7 +239,7 @@ class Ebs {
       exceptionFnMap: _exceptionFns,
     );
     return GetSnapshotBlockResponse(
-      blockData: await response.stream.toBytes(),
+      blockData: response.stream,
       checksum: _s.extractHeaderStringValue(response.headers, 'x-amz-Checksum'),
       checksumAlgorithm: _s
           .extractHeaderStringValue(
@@ -488,7 +493,7 @@ class Ebs {
   /// Parameter [progress] :
   /// The progress of the write process, as a percentage.
   Future<PutSnapshotBlockResponse> putSnapshotBlock({
-    required Uint8List blockData,
+    required _s.AwsRequestBody blockData,
     required int blockIndex,
     required String checksum,
     required ChecksumAlgorithm checksumAlgorithm,
@@ -520,6 +525,7 @@ class Ebs {
       method: 'PUT',
       requestUri:
           '/snapshots/${Uri.encodeComponent(snapshotId)}/blocks/${Uri.encodeComponent(blockIndex.toString())}',
+      unsignedPayload: true,
       headers: headers,
       exceptionFnMap: _exceptionFns,
     );
@@ -737,7 +743,7 @@ class CompleteSnapshotResponse {
 /// @nodoc
 class GetSnapshotBlockResponse {
   /// The data content of the block.
-  final Uint8List? blockData;
+  final _s.ByteStream? blockData;
 
   /// The checksum generated for the block, which is Base64 encoded.
   final String? checksum;
@@ -760,9 +766,7 @@ class GetSnapshotBlockResponse {
     final checksum = this.checksum;
     final checksumAlgorithm = this.checksumAlgorithm;
     final dataLength = this.dataLength;
-    return {
-      if (blockData != null) 'BlockData': base64Encode(blockData),
-    };
+    return {};
   }
 }
 

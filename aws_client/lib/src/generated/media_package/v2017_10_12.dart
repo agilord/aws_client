@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_10_12.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// AWS Elemental MediaPackage
 class MediaPackage {

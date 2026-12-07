@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2014_12_12.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Definition of the public APIs exposed by Amazon Machine Learning
 class MachineLearning {

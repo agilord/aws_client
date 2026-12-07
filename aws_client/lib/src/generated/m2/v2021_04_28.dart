@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2021_04_28.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Web Services Mainframe Modernization provides tools and resources to
 /// help you plan and implement migration and modernization from mainframes to

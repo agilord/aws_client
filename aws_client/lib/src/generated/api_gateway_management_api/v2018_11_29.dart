@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2018_11_29.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// The Amazon API Gateway Management API allows you to directly manage runtime
 /// aspects of your deployed APIs. To use it, you must explicitly set the SDK's

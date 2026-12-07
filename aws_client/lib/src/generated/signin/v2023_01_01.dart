@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2023_01_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// AWS Sign-In manages authentication for AWS services. This service provides
 /// secure authentication flows for accessing AWS resources from the console and

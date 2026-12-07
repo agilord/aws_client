@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2020_12_15.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Lookout for Equipment is a machine learning service that uses
 /// advanced analytics to identify anomalies in machines from sensor data for

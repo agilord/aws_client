@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2015_08_14.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// <note>
 /// This documentation is for version 1 of the Amazon Kinesis Data Analytics

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2026_02_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Agentic RFT Runtime Service - manages trajectory and transition data for
 /// reinforcement fine-tuning jobs.
@@ -203,7 +208,7 @@ class SagemakerJobRuntime {
       exceptionFnMap: _exceptionFns,
     );
     return SampleWithResponseStreamResponse(
-      body: await response.stream.toBytes(),
+      body: response.stream,
       contentType:
           _s.extractHeaderStringValue(response.headers, 'Content-Type'),
     );
@@ -297,7 +302,7 @@ class SampleResponse {
 /// @nodoc
 class SampleWithResponseStreamResponse {
   /// The streaming response body, delivered as a series of PayloadPart events.
-  final Uint8List body;
+  final _s.ByteStream body;
 
   /// MIME type of the streaming inference result.
   final String? contentType;
@@ -310,9 +315,7 @@ class SampleWithResponseStreamResponse {
   Map<String, dynamic> toJson() {
     final body = this.body;
     final contentType = this.contentType;
-    return {
-      'Body': base64Encode(body),
-    };
+    return {};
   }
 }
 

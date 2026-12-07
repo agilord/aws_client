@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_10_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// WorkMail is a secure, managed business email and calendaring service with
 /// support for existing desktop and mobile email clients. You can access your

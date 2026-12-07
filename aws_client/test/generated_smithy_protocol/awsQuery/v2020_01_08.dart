@@ -19,7 +19,13 @@ import 'package:aws_client/src/shared/shared.dart'
         nonNullableTimeStampFromJson,
         timeStampFromJson;
 
-export 'package:aws_client/src/shared/shared.dart' show AwsClientCredentials;
+export 'package:aws_client/src/shared/shared.dart'
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// A query service that sends query requests and XML responses.
 class QueryProtocol {
@@ -30,6 +36,7 @@ class QueryProtocol {
     _s.AwsClientCredentialsProvider? credentialsProvider,
     _s.Client? client,
     String? endpointUrl,
+    _s.RetryOptions? retryOptions,
     bool disableHostPrefix = false,
   }) {
     final service = _s.ServiceMetadata(
@@ -42,6 +49,7 @@ class QueryProtocol {
             service: service, region: region, endpointUrl: endpointUrl),
         credentials: credentials,
         credentialsProvider: credentialsProvider,
+        retryOptions: retryOptions,
         disableHostPrefix: disableHostPrefix,
       ),
     );

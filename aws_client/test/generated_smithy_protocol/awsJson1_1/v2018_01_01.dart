@@ -19,7 +19,13 @@ import 'package:aws_client/src/shared/shared.dart'
         nonNullableTimeStampFromJson,
         timeStampFromJson;
 
-export 'package:aws_client/src/shared/shared.dart' show AwsClientCredentials;
+export 'package:aws_client/src/shared/shared.dart'
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 class JsonProtocol {
   final _s.JsonProtocol _protocol;
@@ -29,6 +35,7 @@ class JsonProtocol {
     _s.AwsClientCredentialsProvider? credentialsProvider,
     _s.Client? client,
     String? endpointUrl,
+    _s.RetryOptions? retryOptions,
     bool disableHostPrefix = false,
   }) {
     final service = _s.ServiceMetadata(
@@ -41,6 +48,7 @@ class JsonProtocol {
             service: service, region: region, endpointUrl: endpointUrl),
         credentials: credentials,
         credentialsProvider: credentialsProvider,
+        retryOptions: retryOptions,
         disableHostPrefix: disableHostPrefix,
       ),
     );

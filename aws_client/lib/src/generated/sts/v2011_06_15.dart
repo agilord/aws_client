@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2011_06_15.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Security Token Service (STS) enables you to request temporary,
 /// limited-privilege credentials for users. This guide provides descriptions of

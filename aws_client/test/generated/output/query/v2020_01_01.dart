@@ -20,7 +20,12 @@ import 'package:aws_client/src/shared/shared.dart'
         timeStampFromJson;
 
 export 'package:aws_client/src/shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Enum output
 class EnumOutput {

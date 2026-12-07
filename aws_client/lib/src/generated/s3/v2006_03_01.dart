@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2006_03_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// <note>
 /// For information about using the Amazon S3 API—including authentication,
@@ -8927,7 +8932,7 @@ class S3 {
       exceptionFnMap: _exceptionFns,
     );
     return GetObjectOutput(
-      body: await $result.stream.toBytes(),
+      body: $result.stream,
       acceptRanges:
           _s.extractHeaderStringValue($result.headers, 'accept-ranges'),
       bucketKeyEnabled: _s.extractHeaderBoolValue(
@@ -9226,7 +9231,7 @@ class S3 {
       exceptionFnMap: _exceptionFns,
     );
     return GetObjectAnnotationOutput(
-      annotationPayload: await $result.stream.toBytes(),
+      annotationPayload: $result.stream,
       checksumCRC32:
           _s.extractHeaderStringValue($result.headers, 'x-amz-checksum-crc32'),
       checksumCRC32C:
@@ -10082,7 +10087,7 @@ class S3 {
       exceptionFnMap: _exceptionFns,
     );
     return GetObjectTorrentOutput(
-      body: await $result.stream.toBytes(),
+      body: $result.stream,
       requestCharged: _s
           .extractHeaderStringValue($result.headers, 'x-amz-request-charged')
           ?.let(RequestCharged.fromString),
@@ -16353,11 +16358,6 @@ class S3 {
   /// Parameter [contentLanguage] :
   /// The language the content is in.
   ///
-  /// Parameter [contentLength] :
-  /// Size of the body in bytes. This parameter is useful when the size of the
-  /// body cannot be determined automatically. For more information, see <a
-  /// href="https://www.rfc-editor.org/rfc/rfc9110.html#name-content-length">https://www.rfc-editor.org/rfc/rfc9110.html#name-content-length</a>.
-  ///
   /// Parameter [contentMD5] :
   /// The Base64 encoded 128-bit <code>MD5</code> digest of the message (without
   /// the headers) according to RFC 1864. This header can be used as a message
@@ -16718,7 +16718,7 @@ class S3 {
     required String bucket,
     required String key,
     ObjectCannedACL? acl,
-    Uint8List? body,
+    _s.AwsRequestBody? body,
     bool? bucketKeyEnabled,
     String? cacheControl,
     ChecksumAlgorithm? checksumAlgorithm,
@@ -16735,7 +16735,6 @@ class S3 {
     String? contentDisposition,
     String? contentEncoding,
     String? contentLanguage,
-    int? contentLength,
     String? contentMD5,
     String? contentType,
     String? expectedBucketOwner,
@@ -16794,7 +16793,6 @@ class S3 {
         'Content-Encoding': contentEncoding.toString(),
       if (contentLanguage != null)
         'Content-Language': contentLanguage.toString(),
-      if (contentLength != null) 'Content-Length': contentLength.toString(),
       if (contentMD5 != null) 'Content-MD5': contentMD5.toString(),
       if (contentType != null) 'Content-Type': contentType.toString(),
       if (expectedBucketOwner != null)
@@ -16846,6 +16844,8 @@ class S3 {
           '/${key.split('/').map(Uri.encodeComponent).join('/')}?x-id=PutObject',
       headers: headers,
       payload: body,
+      unsignedPayload: true,
+      requiresLength: true,
       endpoint: _resolveEndpoint(
         bucket: bucket,
         key: key,
@@ -17388,7 +17388,7 @@ class S3 {
   /// The version ID of the object to attach the annotation to.
   Future<PutObjectAnnotationOutput> putObjectAnnotation({
     required String annotationName,
-    required Uint8List annotationPayload,
+    required _s.AwsRequestBody annotationPayload,
     required String bucket,
     required String key,
     ChecksumAlgorithm? checksumAlgorithm,
@@ -17447,6 +17447,7 @@ class S3 {
       queryParams: $query,
       headers: headers,
       payload: annotationPayload,
+      unsignedPayload: true,
       endpoint: _resolveEndpoint(
         bucket: bucket,
         key: key,
@@ -19745,10 +19746,6 @@ class S3 {
   /// href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html">Checking
   /// object integrity</a> in the <i>Amazon S3 User Guide</i>.
   ///
-  /// Parameter [contentLength] :
-  /// Size of the body in bytes. This parameter is useful when the size of the
-  /// body cannot be determined automatically.
-  ///
   /// Parameter [contentMD5] :
   /// The Base64 encoded 128-bit MD5 digest of the part data. This parameter is
   /// auto-populated when using the command from the CLI. This parameter is
@@ -19793,7 +19790,7 @@ class S3 {
     required String key,
     required int partNumber,
     required String uploadId,
-    Uint8List? body,
+    _s.AwsRequestBody? body,
     ChecksumAlgorithm? checksumAlgorithm,
     String? checksumCRC32,
     String? checksumCRC32C,
@@ -19805,7 +19802,6 @@ class S3 {
     String? checksumXXHASH128,
     String? checksumXXHASH3,
     String? checksumXXHASH64,
-    int? contentLength,
     String? contentMD5,
     String? expectedBucketOwner,
     RequestPayer? requestPayer,
@@ -19834,7 +19830,6 @@ class S3 {
         'x-amz-checksum-xxhash3': checksumXXHASH3.toString(),
       if (checksumXXHASH64 != null)
         'x-amz-checksum-xxhash64': checksumXXHASH64.toString(),
-      if (contentLength != null) 'Content-Length': contentLength.toString(),
       if (contentMD5 != null) 'Content-MD5': contentMD5.toString(),
       if (expectedBucketOwner != null)
         'x-amz-expected-bucket-owner': expectedBucketOwner.toString(),
@@ -19859,6 +19854,8 @@ class S3 {
       queryParams: $query,
       headers: headers,
       payload: body,
+      unsignedPayload: true,
+      requiresLength: true,
       endpoint: _resolveEndpoint(
         bucket: bucket,
         key: key,
@@ -20704,9 +20701,6 @@ class S3 {
   /// Parameter [contentLanguage] :
   /// The language the content is in.
   ///
-  /// Parameter [contentLength] :
-  /// The size of the content body in bytes.
-  ///
   /// Parameter [contentRange] :
   /// The portion of the object returned in the response.
   ///
@@ -20880,7 +20874,7 @@ class S3 {
     required String requestRoute,
     required String requestToken,
     String? acceptRanges,
-    Uint8List? body,
+    _s.AwsRequestBody? body,
     bool? bucketKeyEnabled,
     String? cacheControl,
     String? checksumCRC32,
@@ -20896,7 +20890,6 @@ class S3 {
     String? contentDisposition,
     String? contentEncoding,
     String? contentLanguage,
-    int? contentLength,
     String? contentRange,
     String? contentType,
     bool? deleteMarker,
@@ -20962,7 +20955,6 @@ class S3 {
         'x-amz-fwd-header-Content-Encoding': contentEncoding.toString(),
       if (contentLanguage != null)
         'x-amz-fwd-header-Content-Language': contentLanguage.toString(),
-      if (contentLength != null) 'Content-Length': contentLength.toString(),
       if (contentRange != null)
         'x-amz-fwd-header-Content-Range': contentRange.toString(),
       if (contentType != null)
@@ -21022,6 +21014,8 @@ class S3 {
       requestUri: '/WriteGetObjectResponse',
       headers: headers,
       payload: body,
+      unsignedPayload: true,
+      requiresLength: true,
       endpoint: _resolveEndpoint(
         useObjectLambdaEndpoint: true,
       ),
@@ -22294,7 +22288,7 @@ class GetObjectOutput {
   final String? acceptRanges;
 
   /// Object data.
-  final Uint8List? body;
+  final _s.ByteStream? body;
 
   /// Indicates whether the object uses an S3 Bucket Key for server-side
   /// encryption with Key Management Service (KMS) keys (SSE-KMS).
@@ -22651,9 +22645,7 @@ class GetObjectOutput {
     final tagCount = this.tagCount;
     final versionId = this.versionId;
     final websiteRedirectLocation = this.websiteRedirectLocation;
-    return {
-      if (body != null) 'Body': base64Encode(body),
-    };
+    return {};
   }
 }
 
@@ -22686,7 +22678,7 @@ class GetObjectAclOutput {
 /// @nodoc
 class GetObjectAnnotationOutput {
   /// The annotation payload.
-  final Uint8List? annotationPayload;
+  final _s.ByteStream? annotationPayload;
 
   /// The CRC32 checksum of the annotation payload.
   final String? checksumCRC32;
@@ -22784,10 +22776,7 @@ class GetObjectAnnotationOutput {
     final replicationStatus = this.replicationStatus;
     final requestCharged = this.requestCharged;
     final serverSideEncryption = this.serverSideEncryption;
-    return {
-      if (annotationPayload != null)
-        'AnnotationPayload': base64Encode(annotationPayload),
-    };
+    return {};
   }
 }
 
@@ -22950,7 +22939,7 @@ class GetObjectTaggingOutput {
 /// @nodoc
 class GetObjectTorrentOutput {
   /// A Bencoded dictionary as defined by the BitTorrent specification
-  final Uint8List? body;
+  final _s.ByteStream? body;
   final RequestCharged? requestCharged;
 
   GetObjectTorrentOutput({
@@ -22961,9 +22950,7 @@ class GetObjectTorrentOutput {
   Map<String, dynamic> toJson() {
     final body = this.body;
     final requestCharged = this.requestCharged;
-    return {
-      if (body != null) 'Body': base64Encode(body),
-    };
+    return {};
   }
 }
 

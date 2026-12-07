@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2019_01_25.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// App Mesh is a service mesh based on the Envoy proxy that makes it easy to
 /// monitor and control microservices. App Mesh standardizes how your

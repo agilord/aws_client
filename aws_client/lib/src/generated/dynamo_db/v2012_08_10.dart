@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2012_08_10.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon DynamoDB is a fully managed NoSQL database service that provides fast
 /// and predictable performance with seamless scalability. DynamoDB lets you

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2022_11_28.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon DocumentDB elastic-clusters support workloads with millions of
 /// reads/writes per second and petabytes of storage capacity. Amazon DocumentDB

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2010_08_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon CloudWatch enables you to publish, monitor, and manage various
 /// metrics, as well as configure alarm actions based on data from metrics. This

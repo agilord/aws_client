@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2018_10_30.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Comprehend Medical extracts structured information from unstructured
 /// clinical text. Use these actions to gain insight in your documents. Amazon

@@ -4,6 +4,7 @@ import 'package:http/http.dart';
 import 'package:xml/xml.dart';
 
 import '../credentials.dart';
+import 'aws_request_body.dart';
 import 'default_credentials.dart';
 import 'endpoint.dart';
 import 'retry.dart';
@@ -76,12 +77,19 @@ class RestXmlProtocol {
     Map<String, List<String>>? queryParams,
     Map<String, String>? headers,
     dynamic payload,
+    bool unsignedPayload = false,
+    bool requiresLength = false,
     String? resultWrapper,
     Endpoint? endpoint,
     String? hostPrefix,
   }) async {
+    if (payload is AwsRequestBody) {
+      payload = await payloadOf(payload,
+          unsignedPayload: unsignedPayload, requiresLength: requiresLength);
+    }
     return sendWithRetry(
-      options: _retryOptions,
+      options:
+          payload is AwsRequestBody ? RetryOptions.disabled() : _retryOptions,
       attempt: () async {
         // Rebuilt and re-signed on every attempt so retries carry a fresh
         // timestamp and signature.
@@ -113,6 +121,8 @@ class RestXmlProtocol {
     Map<String, List<String>>? queryParams,
     Map<String, String>? headers,
     dynamic payload,
+    bool unsignedPayload = false,
+    bool requiresLength = false,
     String? resultWrapper,
     Endpoint? endpoint,
     String? hostPrefix,
@@ -125,6 +135,8 @@ class RestXmlProtocol {
       queryParams: queryParams,
       headers: headers,
       payload: payload,
+      unsignedPayload: unsignedPayload,
+      requiresLength: requiresLength,
       resultWrapper: resultWrapper,
       endpoint: endpoint,
       hostPrefix: hostPrefix,
@@ -134,7 +146,7 @@ class RestXmlProtocol {
     return RestXmlResponse(rs.headers, elem);
   }
 
-  Future<Request> _buildRequest(
+  Future<BaseRequest> _buildRequest(
     Endpoint endpoint,
     String method,
     String requestUri,
@@ -165,6 +177,11 @@ class RestXmlProtocol {
       rq.body = payload;
     } else if (payload is Uint8List) {
       rq.bodyBytes = payload;
+    } else if (payload is AwsRequestBody) {
+      if (payload.length case final length?) {
+        rq.headers['content-length'] = '$length';
+      }
+      rq.headers['x-amz-content-sha256'] = unsignedPayloadHash;
     } else if (payload != null) {
       throw UnimplementedError(
           'Not implemented payload type: ${payload.runtimeType}');
@@ -184,7 +201,7 @@ class RestXmlProtocol {
       );
     }
 
-    return rq;
+    return payload is AwsRequestBody ? withStreamedBody(rq, payload) : rq;
   }
 
   void close() {

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2018_01_12.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// With Amazon Data Lifecycle Manager, you can manage the lifecycle of your
 /// Amazon Web Services resources. You create lifecycle policies, which are used

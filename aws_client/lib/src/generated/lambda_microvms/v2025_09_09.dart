@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2025_09_09.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Provides APIs to create, manage, and operate AWS Lambda MicroVMs and their
 /// associated MicroVM Image environments.

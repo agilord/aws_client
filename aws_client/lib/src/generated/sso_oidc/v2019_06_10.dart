@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2019_06_10.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// IAM Identity Center OpenID Connect (OIDC) is a web service that enables a
 /// client (such as CLI or a native application) to register with IAM Identity

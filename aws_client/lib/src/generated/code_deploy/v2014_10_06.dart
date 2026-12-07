@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2014_10_06.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// CodeDeploy is a deployment service that automates application deployments to
 /// Amazon EC2 instances, on-premises instances running in your own facility,

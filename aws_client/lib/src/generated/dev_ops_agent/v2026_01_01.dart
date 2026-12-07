@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2026_01_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// AWS DevOps Agent is your always-available operations teammate. It resolves
 /// and proactively prevents incidents, optimizes application reliability and

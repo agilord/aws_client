@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_07_25.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Welcome to the Audit Manager API reference. This guide is for developers who
 /// need detailed information about the Audit Manager API operations, data

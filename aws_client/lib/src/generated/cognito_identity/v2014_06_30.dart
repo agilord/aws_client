@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2014_06_30.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Cognito Federated Identities is a web service that delivers scoped
 /// temporary credentials to mobile devices and other untrusted environments. It

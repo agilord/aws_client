@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2024_09_09.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Keyspaces (for Apache Cassandra) change data capture (CDC) records
 /// change events for Amazon Keyspaces tables. The change events captured in a

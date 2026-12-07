@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_11_28.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon GuardDuty is a continuous security monitoring service that analyzes
 /// and processes the following foundational data sources - VPC flow logs,

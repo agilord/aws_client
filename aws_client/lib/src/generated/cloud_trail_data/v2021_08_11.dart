@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2021_08_11.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// The CloudTrail Data Service lets you ingest events into CloudTrail from any
 /// source in your hybrid environments, such as in-house or SaaS applications

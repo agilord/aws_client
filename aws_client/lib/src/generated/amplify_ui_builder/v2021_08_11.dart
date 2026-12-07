@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2021_08_11.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// The Amplify UI Builder API provides a programmatic interface for creating
 /// and configuring user interface (UI) component libraries and themes for use

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2023_11_29.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Neptune Analytics is a new analytics database engine for Amazon Neptune that
 /// helps customers get to insights faster by quickly processing large amounts
@@ -228,7 +233,7 @@ class NeptuneGraph {
       exceptionFnMap: _exceptionFns,
     );
     return ExecuteQueryOutput(
-      payload: await response.stream.toBytes(),
+      payload: response.stream,
     );
   }
 
@@ -1701,7 +1706,7 @@ class NeptuneGraph {
 /// @nodoc
 class ExecuteQueryOutput {
   /// The query results.
-  final Uint8List payload;
+  final _s.ByteStream payload;
 
   ExecuteQueryOutput({
     required this.payload,
@@ -1709,9 +1714,7 @@ class ExecuteQueryOutput {
 
   Map<String, dynamic> toJson() {
     final payload = this.payload;
-    return {
-      'payload': base64Encode(payload),
-    };
+    return {};
   }
 }
 

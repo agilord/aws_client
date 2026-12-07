@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2024_04_15.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Use CloudWatch Application Signals for comprehensive observability of your
 /// cloud-based applications. It enables real-time service health dashboards and

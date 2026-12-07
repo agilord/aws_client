@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2021_07_30.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Billing Conductor is a fully managed service that you can use to customize a
 /// <a

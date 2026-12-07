@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2023_08_08.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Inspector Scan is a vulnerability discovery service that scans a
 /// provided Software Bill of Materials (SBOM) for security vulnerabilities.

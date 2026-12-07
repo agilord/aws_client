@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2015_01_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Use the Amazon Elasticsearch Configuration API to create, configure, and
 /// manage Elasticsearch domains.

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2019_06_24.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// With Service Quotas, you can view and manage your quotas easily as your
 /// Amazon Web Services workloads grow. Quotas, also referred to as limits, are

@@ -59,7 +59,7 @@ import '$sharedLibraryPath/shared.dart'
     buf.writeln("import '${api.fileBasename}.endpoints.dart' as _endpoints;");
   }
   buf.writeln("export '$sharedLibraryPath/shared.dart' "
-      'show AwsClientCredentials, AwsException, GenericAwsException, '
+      'show AwsRequestBody, AwsClientCredentials, AwsException, GenericAwsException, '
       'RetryOptions;\n');
 
   final body = StringBuffer()
@@ -137,7 +137,7 @@ ${builder.constructor()}
         write('required ');
       }
       final typeOptional = member.isRequired ? '' : '?';
-      write('${member.dartType}$typeOptional ${member.fieldName}, ');
+      write('${member.parameterDartType}$typeOptional ${member.fieldName}, ');
       member.shapeClass!.markUsed(true);
     }
 
@@ -333,7 +333,9 @@ ${builder.constructor()}
           writeln('final ${member.fieldName} = this.${member.fieldName};');
         }
         writeln('return {');
-        for (var member in shape.members.where((m) => m.isBody)) {
+        // A stream is read once, by its owner: it has no JSON form.
+        for (var member
+            in shape.members.where((m) => m.isBody && !m.isStreamingBlob)) {
           if (!member.isRequired) {
             writeln('if (${member.fieldName} != null)');
           }

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2019_07_05.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Web Services enables you to centrally manage your Amazon Web Services
 /// Cloud WAN core network and your Transit Gateway network across Amazon Web

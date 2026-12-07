@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2021_11_29.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// IoT TwinMaker is a service with which you can build operational digital
 /// twins of physical systems. IoT TwinMaker overlays measurements and analysis

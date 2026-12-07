@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2025_12_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Agent Registry lets callers discover, list, and retrieve approved records
 /// published to a registry.

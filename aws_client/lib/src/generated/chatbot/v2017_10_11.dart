@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_10_11.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// The <i>AWS Chatbot API Reference</i> provides descriptions, API request
 /// parameters, and the XML response for each of the AWS Chatbot API actions.

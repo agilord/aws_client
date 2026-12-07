@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_01_06.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// You can use the Amazon Web Services Cost and Usage Report API to
 /// programmatically create, query, and delete Amazon Web Services Cost and

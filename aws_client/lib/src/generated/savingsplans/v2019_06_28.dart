@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2019_06_28.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Savings Plans are a pricing model that offer significant savings on Amazon
 /// Web Services usage (for example, on Amazon EC2 instances). You commit to a

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2019_07_18.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// This section provides documentation for the Amazon CodeGuru Profiler API
 /// operations.

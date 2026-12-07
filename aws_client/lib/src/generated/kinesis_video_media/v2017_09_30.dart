@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_09_30.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 ///
 class KinesisVideoMedia {
@@ -162,7 +167,7 @@ class KinesisVideoMedia {
       exceptionFnMap: _exceptionFns,
     );
     return GetMediaOutput(
-      payload: await response.stream.toBytes(),
+      payload: response.stream,
       contentType:
           _s.extractHeaderStringValue(response.headers, 'Content-Type'),
     );
@@ -246,7 +251,7 @@ class GetMediaOutput {
   /// 5000 - Internal error
   /// </li>
   /// </ul>
-  final Uint8List? payload;
+  final _s.ByteStream? payload;
 
   GetMediaOutput({
     this.contentType,
@@ -256,9 +261,7 @@ class GetMediaOutput {
   Map<String, dynamic> toJson() {
     final contentType = this.contentType;
     final payload = this.payload;
-    return {
-      if (payload != null) 'Payload': base64Encode(payload),
-    };
+    return {};
   }
 }
 

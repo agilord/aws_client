@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2018_01_06.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Use AWS Auto Scaling to create scaling plans for your applications to
 /// automatically scale your scalable AWS resources.

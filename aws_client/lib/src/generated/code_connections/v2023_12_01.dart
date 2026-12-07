@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2023_12_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// This Amazon Web Services CodeConnections API Reference provides descriptions
 /// and usage examples of the operations and data types for the Amazon Web

@@ -16,7 +16,9 @@ void signAws4HmacSha256({
   final date = _currentDateHeader();
   rq.headers['X-Amz-Date'] = date;
   rq.headers['Host'] = rq.url.host;
-  rq.headers['x-amz-content-sha256'] ??=
+  // A hash set beforehand (such as `UNSIGNED-PAYLOAD` for a body sent as it
+  // is read) is the one signed: the body is not hashed again.
+  final payloadHash = rq.headers['x-amz-content-sha256'] ??=
       sha256.convert(rq.bodyBytes).toString();
   if (credentials.sessionToken != null) {
     rq.headers['X-Amz-Security-Token'] = credentials.sessionToken!;
@@ -31,7 +33,6 @@ void signAws4HmacSha256({
   final headerKeys = rq.headers.keys.map((s) => s.toLowerCase()).toList()
     ..sort();
 
-  final payloadHash = sha256.convert(rq.bodyBytes).toString();
   final canonical = [
     rq.method.toUpperCase(),
     rq.url.path.isEmpty ? '/' : rq.url.path,

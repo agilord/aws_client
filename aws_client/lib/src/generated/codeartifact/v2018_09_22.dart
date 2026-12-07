@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2018_09_22.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// CodeArtifact is a fully managed artifact repository compatible with
 /// language-native package managers and build tools such as npm, Apache Maven,
@@ -1977,7 +1982,7 @@ class Codeartifact {
       exceptionFnMap: _exceptionFns,
     );
     return GetPackageVersionAssetResult(
-      asset: await response.stream.toBytes(),
+      asset: response.stream,
       assetName: _s.extractHeaderStringValue(response.headers, 'X-AssetName'),
       packageVersion:
           _s.extractHeaderStringValue(response.headers, 'X-PackageVersion'),
@@ -3153,7 +3158,7 @@ class Codeartifact {
   ///
   /// Valid values: <code>unfinished</code>
   Future<PublishPackageVersionResult> publishPackageVersion({
-    required Uint8List assetContent,
+    required _s.AwsRequestBody assetContent,
     required String assetName,
     required String assetSHA256,
     required String domain,
@@ -4460,7 +4465,7 @@ class GetDomainPermissionsPolicyResult {
 /// @nodoc
 class GetPackageVersionAssetResult {
   /// The binary file, or asset, that is downloaded.
-  final Uint8List? asset;
+  final _s.ByteStream? asset;
 
   /// The name of the asset that is downloaded.
   final String? assetName;
@@ -4484,9 +4489,7 @@ class GetPackageVersionAssetResult {
     final assetName = this.assetName;
     final packageVersion = this.packageVersion;
     final packageVersionRevision = this.packageVersionRevision;
-    return {
-      if (asset != null) 'asset': base64Encode(asset),
-    };
+    return {};
   }
 }
 

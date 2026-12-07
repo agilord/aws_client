@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2020_05_27.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Provides APIs for creating and managing SageMaker geospatial resources.
 class SageMakerGeospatial {
@@ -428,7 +433,7 @@ class SageMakerGeospatial {
       exceptionFnMap: _exceptionFns,
     );
     return GetTileOutput(
-      binaryFile: await response.stream.toBytes(),
+      binaryFile: response.stream,
     );
   }
 
@@ -1167,7 +1172,7 @@ class ExportEarthObservationJobOutput {
 /// @nodoc
 class GetTileOutput {
   /// The output binary file.
-  final Uint8List? binaryFile;
+  final _s.ByteStream? binaryFile;
 
   GetTileOutput({
     this.binaryFile,
@@ -1175,9 +1180,7 @@ class GetTileOutput {
 
   Map<String, dynamic> toJson() {
     final binaryFile = this.binaryFile;
-    return {
-      if (binaryFile != null) 'BinaryFile': base64Encode(binaryFile),
-    };
+    return {};
   }
 }
 

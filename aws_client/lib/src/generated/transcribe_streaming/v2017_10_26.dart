@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_10_26.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Transcribe streaming offers four main types of real-time
 /// transcription: <b>Standard</b>, <b>Medical</b>, <b>Call Analytics</b>, and

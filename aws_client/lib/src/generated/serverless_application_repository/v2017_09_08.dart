@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_09_08.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// The AWS Serverless Application Repository makes it easy for developers and
 /// enterprises to quickly find and deploy serverless applications in the AWS

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2020_11_19.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Integrate high-quality base map data into your applications using <a
 /// href="https://maplibre.org">MapLibre</a>. Capabilities include:

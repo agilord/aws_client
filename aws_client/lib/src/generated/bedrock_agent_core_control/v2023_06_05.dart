@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2023_06_05.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Welcome to the Amazon Bedrock AgentCore Control plane API reference. Control
 /// plane actions configure, create, modify, and monitor Amazon Web Services

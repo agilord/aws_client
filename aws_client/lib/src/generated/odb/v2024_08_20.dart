@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2024_08_20.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Oracle Database@Amazon Web Services is an offering that enables you to
 /// access Oracle Exadata infrastructure managed by Oracle Cloud Infrastructure

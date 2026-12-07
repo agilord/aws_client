@@ -127,7 +127,13 @@ class Shape {
     value?.api = api;
     for (var m in members) {
       m.api = api;
+      m.parent = this;
     }
+  }
+
+  void removeMember(Member member) {
+    membersMap!.remove(member.name);
+    _members.remove(member);
   }
 
   List<Member> get members => _members;
@@ -203,6 +209,8 @@ class Shape {
 class Member {
   @JsonKey(includeFromJson: false, includeToJson: false)
   late Api api;
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  late Shape parent;
   @JsonKey(includeFromJson: false, includeToJson: false)
   late String name;
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -283,9 +291,23 @@ class Member {
     }
   }
 
+  /// A blob read or written as a stream: the payload of an operation whose
+  /// body may be larger than is worth holding at once (an S3 object).
+  bool get isStreamingBlob =>
+      shapeClass?.type == 'blob' &&
+      (streaming || (shapeClass?.streaming ?? false));
+
+  /// Its type as an operation's parameter: always sent, never read.
+  String get parameterDartType =>
+      isStreamingBlob ? '_s.AwsRequestBody' : dartType;
+
   String get dartType {
     final dartType = shape;
     final type = shapeClass?.type;
+
+    if (isStreamingBlob) {
+      return api.isOutput(parent) ? '_s.ByteStream' : '_s.AwsRequestBody';
+    }
 
     if (jsonvalue || shapeClass?.member?.jsonvalue == true) {
       if (shapeClass?.type == 'list') {

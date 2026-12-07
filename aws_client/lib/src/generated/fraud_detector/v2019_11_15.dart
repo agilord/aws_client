@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2019_11_15.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// This is the Amazon Fraud Detector API Reference. This guide is for
 /// developers who need detailed information about Amazon Fraud Detector API

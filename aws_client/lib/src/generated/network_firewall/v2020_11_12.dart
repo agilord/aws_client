@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2020_11_12.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// This is the API Reference for Network Firewall. This guide is for developers
 /// who need detailed information about the Network Firewall API actions, data

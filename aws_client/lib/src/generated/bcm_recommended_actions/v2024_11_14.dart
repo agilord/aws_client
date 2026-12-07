@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2024_11_14.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// You can use the Billing and Cost Management Recommended Actions API to
 /// programmatically query your best practices and recommendations to optimize

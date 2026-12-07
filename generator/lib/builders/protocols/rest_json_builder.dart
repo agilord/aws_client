@@ -77,6 +77,8 @@ class RestJsonServiceBuilder extends ServiceBuilder {
       'method: \'${operation.http.method}\',',
       'requestUri: \'${buildRequestUri(operation)}\',',
       if (operation.authtype == 'none') 'signed: false,',
+      if (operation.takesUnsignedPayload) 'unsignedPayload: true,',
+      if (operation.payloadRequiresLength) 'requiresLength: true,',
       if (inputShape?.hasQueryMembers ?? false) 'queryParams: \$query,',
       if (inputShape?.hasHeaderMembers ?? false) 'headers: headers,',
       if (buildOperationEndpoint(api, operation) case final ep?) ep,
@@ -95,7 +97,9 @@ class RestJsonServiceBuilder extends ServiceBuilder {
       if (isInlineExtraction) {
         outputShape.excludeFactoryMethod = true;
         buf.writeln('(');
-        if (isBlobResponse) {
+        if (isBlobResponse && payloadMember!.isStreamingBlob) {
+          buf.writeln('${payloadMember.fieldName}: response.stream,');
+        } else if (isBlobResponse) {
           buf.writeln(
               '${payloadMember!.fieldName}: await response.stream.toBytes(),');
         } else if (payloadMember != null) {

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2023_07_19.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// This is the <i>AWS HealthImaging API Reference</i>. For an introduction to
 /// the service, see <a
@@ -227,7 +232,7 @@ class MedicalImaging {
       exceptionFnMap: _exceptionFns,
     );
     return GetImageFrameResponse(
-      imageFrameBlob: await response.stream.toBytes(),
+      imageFrameBlob: response.stream,
       contentType:
           _s.extractHeaderStringValue(response.headers, 'Content-Type'),
     );
@@ -305,7 +310,7 @@ class MedicalImaging {
       exceptionFnMap: _exceptionFns,
     );
     return GetImageSetMetadataResponse(
-      imageSetMetadataBlob: await response.stream.toBytes(),
+      imageSetMetadataBlob: response.stream,
       contentEncoding:
           _s.extractHeaderStringValue(response.headers, 'Content-Encoding'),
       contentType:
@@ -929,7 +934,7 @@ class GetDICOMImportJobResponse {
 /// @nodoc
 class GetImageFrameResponse {
   /// The blob containing the aggregated image frame information.
-  final Uint8List imageFrameBlob;
+  final _s.ByteStream imageFrameBlob;
 
   /// The format in which the image frame information is returned to the customer.
   /// Default is <code>application/octet-stream</code>.
@@ -1013,9 +1018,7 @@ class GetImageFrameResponse {
   Map<String, dynamic> toJson() {
     final imageFrameBlob = this.imageFrameBlob;
     final contentType = this.contentType;
-    return {
-      'imageFrameBlob': base64Encode(imageFrameBlob),
-    };
+    return {};
   }
 }
 
@@ -1146,7 +1149,7 @@ class GetImageSetResponse {
 /// @nodoc
 class GetImageSetMetadataResponse {
   /// The blob containing the aggregated metadata information for the image set.
-  final Uint8List imageSetMetadataBlob;
+  final _s.ByteStream imageSetMetadataBlob;
 
   /// The compression format in which image set metadata attributes are returned.
   final String? contentEncoding;
@@ -1165,9 +1168,7 @@ class GetImageSetMetadataResponse {
     final imageSetMetadataBlob = this.imageSetMetadataBlob;
     final contentEncoding = this.contentEncoding;
     final contentType = this.contentType;
-    return {
-      'imageSetMetadataBlob': base64Encode(imageSetMetadataBlob),
-    };
+    return {};
   }
 }
 

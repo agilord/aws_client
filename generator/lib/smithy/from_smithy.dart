@@ -301,6 +301,8 @@ Shape _shape(SmithyShape shape, SmithyModel model, bool rest, bool xml,
         documentation: _doc(shape.documentation),
         timestampFormat:
             _timestampFormat(shape.traits.string(TraitIds.timestampFormat)),
+        streaming: shape.traits.has(TraitIds.streaming) ? true : null,
+        requiresLength: shape.traits.has(TraitIds.requiresLength),
       );
   }
 }

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2018_09_05.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Pinpoint SMS and Voice Messaging public facing APIs
 class PinpointSmsVoice {

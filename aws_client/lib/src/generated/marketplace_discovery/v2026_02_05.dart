@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2026_02_05.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// The AWS Marketplace Discovery API provides programmatic access to the AWS
 /// Marketplace catalog, including searching and browsing listings, retrieving

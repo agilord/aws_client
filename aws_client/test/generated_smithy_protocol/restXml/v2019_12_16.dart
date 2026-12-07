@@ -19,7 +19,13 @@ import 'package:aws_client/src/shared/shared.dart'
         nonNullableTimeStampFromJson,
         timeStampFromJson;
 
-export 'package:aws_client/src/shared/shared.dart' show AwsClientCredentials;
+export 'package:aws_client/src/shared/shared.dart'
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// A REST XML service that sends XML requests and responses.
 class RestXmlProtocol {
@@ -30,6 +36,7 @@ class RestXmlProtocol {
     _s.AwsClientCredentialsProvider? credentialsProvider,
     _s.Client? client,
     String? endpointUrl,
+    _s.RetryOptions? retryOptions,
     bool disableHostPrefix = false,
   }) {
     final service = _s.ServiceMetadata(
@@ -42,6 +49,7 @@ class RestXmlProtocol {
             service: service, region: region, endpointUrl: endpointUrl),
         credentials: credentials,
         credentialsProvider: credentialsProvider,
+        retryOptions: retryOptions,
         disableHostPrefix: disableHostPrefix,
       ),
     );

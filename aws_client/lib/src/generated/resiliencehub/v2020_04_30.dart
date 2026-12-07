@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2020_04_30.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Resilience Hub helps you proactively prepare and protect your Amazon Web
 /// Services applications from disruptions. It offers continual resiliency

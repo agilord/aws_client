@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2018_10_26.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Detective uses machine learning and purpose-built visualizations to help you
 /// to analyze and investigate security issues across your Amazon Web Services

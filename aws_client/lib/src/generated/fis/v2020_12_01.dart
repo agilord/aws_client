@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2020_12_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Web Services Fault Injection Service is a managed service that
 /// enables you to perform fault injection experiments on your Amazon Web

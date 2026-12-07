@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2019_12_02.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Welcome to the Routing Control (Recovery Cluster) API Reference Guide for
 /// Amazon Route 53 Application Recovery Controller.

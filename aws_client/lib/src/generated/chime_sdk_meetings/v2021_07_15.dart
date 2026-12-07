@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2021_07_15.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// The Amazon Chime SDK meetings APIs in this section allow software developers
 /// to create Amazon Chime SDK meetings, set the Amazon Web Services Regions for

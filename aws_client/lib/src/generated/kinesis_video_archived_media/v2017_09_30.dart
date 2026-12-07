@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_09_30.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 ///
 class KinesisVideoArchivedMedia {
@@ -164,7 +169,7 @@ class KinesisVideoArchivedMedia {
       exceptionFnMap: _exceptionFns,
     );
     return GetClipOutput(
-      payload: await response.stream.toBytes(),
+      payload: response.stream,
       contentType:
           _s.extractHeaderStringValue(response.headers, 'Content-Type'),
     );
@@ -1188,7 +1193,7 @@ class KinesisVideoArchivedMedia {
       exceptionFnMap: _exceptionFns,
     );
     return GetMediaForFragmentListOutput(
-      payload: await response.stream.toBytes(),
+      payload: response.stream,
       contentType:
           _s.extractHeaderStringValue(response.headers, 'Content-Type'),
     );
@@ -1306,7 +1311,7 @@ class GetClipOutput {
   /// from the specified start timestamp. For more information, see <a
   /// href="https://docs.aws.amazon.com/kinesisvideostreams/latest/dg/limits.html">Kinesis
   /// Video Streams Limits</a>.
-  final Uint8List? payload;
+  final _s.ByteStream? payload;
 
   GetClipOutput({
     this.contentType,
@@ -1316,9 +1321,7 @@ class GetClipOutput {
   Map<String, dynamic> toJson() {
     final contentType = this.contentType;
     final payload = this.payload;
-    return {
-      if (payload != null) 'Payload': base64Encode(payload),
-    };
+    return {};
   }
 }
 
@@ -1448,7 +1451,7 @@ class GetMediaForFragmentListOutput {
   /// AWS_KINESISVIDEO_EXCEPTION_MESSAGE - A text description of the exception
   /// </li>
   /// </ul>
-  final Uint8List? payload;
+  final _s.ByteStream? payload;
 
   GetMediaForFragmentListOutput({
     this.contentType,
@@ -1458,9 +1461,7 @@ class GetMediaForFragmentListOutput {
   Map<String, dynamic> toJson() {
     final contentType = this.contentType;
     final payload = this.payload;
-    return {
-      if (payload != null) 'Payload': base64Encode(payload),
-    };
+    return {};
   }
 }
 

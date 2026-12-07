@@ -27,7 +27,7 @@ void main() {
       s3.putObject(
         bucket: bucket,
         key: key,
-        body: Uint8List.fromList(utf8.encode(body)),
+        body: AwsRequestBody.bytes(utf8.encode(body)),
         contentType: contentType,
       );
 
@@ -36,7 +36,7 @@ void main() {
         contentType: 'text/plain');
 
     final got = await s3.getObject(bucket: bucket, key: 'folder/object.txt');
-    expect(utf8.decode(got.body!), equals('rest-xml-payload'));
+    expect(await got.body!.bytesToString(), equals('rest-xml-payload'));
     expect(got.contentType, contains('text/plain'));
 
     expectRecent(got.lastModified);
@@ -44,6 +44,31 @@ void main() {
     final listed = await s3.listObjectsV2(bucket: bucket);
     final keys = (listed.contents ?? []).map((o) => o.key);
     expect(keys, contains('folder/object.txt'));
+  });
+
+  test('a stream is sent as it is read, and read back as one', () async {
+    final chunks = [
+      for (var i = 0; i < 4; i++)
+        Uint8List(256 * 1024)..fillRange(0, 256 * 1024, 0x30 + i),
+    ];
+    final length = chunks.fold(0, (sum, c) => sum + c.length);
+    var read = 0;
+    await s3.putObject(
+      bucket: bucket,
+      key: 'streamed.bin',
+      body: AwsRequestBody.stream(
+        Stream.fromIterable(chunks).map((c) {
+          read += c.length;
+          return c;
+        }),
+        length: length,
+      ),
+    );
+    expect(read, equals(length));
+
+    final got = await s3.getObject(bucket: bucket, key: 'streamed.bin');
+    final bytes = await got.body!.toBytes();
+    expect(bytes, equals(chunks.expand((c) => c).toList()));
   });
 
   test('copy an object, then head the copy', () async {
@@ -65,7 +90,7 @@ void main() {
     await s3.putObject(
       bucket: bucket,
       key: 'tagged.txt',
-      body: Uint8List.fromList(utf8.encode('payload')),
+      body: AwsRequestBody.bytes(utf8.encode('payload')),
       metadata: {'project': 'aws-client'},
     );
 
@@ -108,14 +133,14 @@ void main() {
       key: key,
       uploadId: uploadId,
       partNumber: 1,
-      body: part1,
+      body: AwsRequestBody.stream(Stream.value(part1), length: part1.length),
     );
     final partTwo = await s3.uploadPart(
       bucket: bucket,
       key: key,
       uploadId: uploadId,
       partNumber: 2,
-      body: part2,
+      body: AwsRequestBody.bytes(part2),
     );
 
     await s3.completeMultipartUpload(
@@ -131,8 +156,9 @@ void main() {
     );
 
     final got = await s3.getObject(bucket: bucket, key: key);
-    expect(got.body!.length, equals(part1.length + part2.length));
-    expect(utf8.decode(got.body!.sublist(part1.length)), equals('tail'));
+    final bytes = await got.body!.toBytes();
+    expect(bytes.length, equals(part1.length + part2.length));
+    expect(utf8.decode(bytes.sublist(part1.length)), equals('tail'));
   });
 
   test('object keys with XML-special characters survive batch delete',
@@ -141,7 +167,7 @@ void main() {
     await putText(key, 'data');
 
     final got = await s3.getObject(bucket: bucket, key: key);
-    expect(utf8.decode(got.body!), equals('data'));
+    expect(await got.body!.bytesToString(), equals('data'));
 
     final deleted = await s3.deleteObjects(
       bucket: bucket,
@@ -182,7 +208,7 @@ void main() {
       key: 'ranged.txt',
       range: 'bytes=2-5',
     );
-    expect(utf8.decode(got.body!), equals('cdef'));
+    expect(await got.body!.bytesToString(), equals('cdef'));
   });
 
   test('object tagging round-trips through put and get', () async {
@@ -228,7 +254,7 @@ void main() {
     await s3.putObject(
       bucket: bucket,
       key: 'cold.txt',
-      body: Uint8List.fromList(utf8.encode('archive me')),
+      body: AwsRequestBody.bytes(utf8.encode('archive me')),
       storageClass: StorageClass.standardIa,
     );
 

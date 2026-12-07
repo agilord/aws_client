@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2023_07_26.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Contains APIs related to model invocation and querying of knowledge bases.
 class BedrockAgentRuntime {

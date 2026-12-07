@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2015_04_08.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon WorkSpaces enables you to provision virtual, cloud-based Microsoft
 /// Windows or Amazon Linux desktops for your users, known as <i>WorkSpaces</i>.

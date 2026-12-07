@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2020_11_19.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// "Suite of geospatial services including Maps, Places, Routes, Tracking, and
 /// Geofencing"

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2020_08_07.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Lex Model Building Service provides APIs for creating, managing, and
 /// deploying conversational bots and their components.

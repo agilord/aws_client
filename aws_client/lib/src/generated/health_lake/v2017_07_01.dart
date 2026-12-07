@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_07_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// This is the <i>AWS HealthLake API Reference</i>. For an introduction to the
 /// service, see <a

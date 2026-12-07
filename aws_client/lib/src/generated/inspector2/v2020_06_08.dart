@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2020_06_08.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Inspector is a vulnerability discovery service that automates
 /// continuous scanning for security vulnerabilities within your Amazon EC2,

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_03_31.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Defines the public endpoint for the Lake Formation service.
 class LakeFormation {
@@ -1565,7 +1570,7 @@ class LakeFormation {
       exceptionFnMap: _exceptionFns,
     );
     return GetWorkUnitResultsResponse(
-      resultStream: await response.stream.toBytes(),
+      resultStream: response.stream,
     );
   }
 
@@ -3843,7 +3848,7 @@ class GetTemporaryGlueTableCredentialsResponse {
 class GetWorkUnitResultsResponse {
   /// Rows returned from the <code>GetWorkUnitResults</code> operation as a stream
   /// of Apache Arrow v1.0 messages.
-  final Uint8List? resultStream;
+  final _s.ByteStream? resultStream;
 
   GetWorkUnitResultsResponse({
     this.resultStream,
@@ -3851,9 +3856,7 @@ class GetWorkUnitResultsResponse {
 
   Map<String, dynamic> toJson() {
     final resultStream = this.resultStream;
-    return {
-      if (resultStream != null) 'ResultStream': base64Encode(resultStream),
-    };
+    return {};
   }
 }
 

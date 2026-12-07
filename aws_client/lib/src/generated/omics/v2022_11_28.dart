@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2022_11_28.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Web Services HealthOmics is a service that helps users such as
 /// bioinformaticians, researchers, and scientists to store, query, analyze, and
@@ -1373,7 +1378,7 @@ class Omics {
       exceptionFnMap: _exceptionFns,
     );
     return GetReferenceResponse(
-      payload: await response.stream.toBytes(),
+      payload: response.stream,
     );
   }
 
@@ -3719,7 +3724,7 @@ class Omics {
   Future<UploadReadSetPartResponse> uploadReadSetPart({
     required int partNumber,
     required ReadSetPartSource partSource,
-    required Uint8List payload,
+    required _s.AwsRequestBody payload,
     required String sequenceStoreId,
     required String uploadId,
   }) async {
@@ -3732,6 +3737,8 @@ class Omics {
       method: 'PUT',
       requestUri:
           '/sequencestore/${Uri.encodeComponent(sequenceStoreId)}/upload/${Uri.encodeComponent(uploadId)}/part',
+      unsignedPayload: true,
+      requiresLength: true,
       queryParams: $query,
       hostPrefix: 'storage-',
       exceptionFnMap: _exceptionFns,
@@ -3861,7 +3868,7 @@ class Omics {
       exceptionFnMap: _exceptionFns,
     );
     return GetReadSetResponse(
-      payload: await response.stream.toBytes(),
+      payload: response.stream,
     );
   }
 
@@ -7092,7 +7099,7 @@ class ListReferencesResponse {
 /// @nodoc
 class GetReferenceResponse {
   /// The reference file payload.
-  final Uint8List? payload;
+  final _s.ByteStream? payload;
 
   GetReferenceResponse({
     this.payload,
@@ -7100,9 +7107,7 @@ class GetReferenceResponse {
 
   Map<String, dynamic> toJson() {
     final payload = this.payload;
-    return {
-      if (payload != null) 'payload': base64Encode(payload),
-    };
+    return {};
   }
 }
 
@@ -9609,7 +9614,7 @@ class ListReadSetsResponse {
 /// @nodoc
 class GetReadSetResponse {
   /// The read set file payload.
-  final Uint8List? payload;
+  final _s.ByteStream? payload;
 
   GetReadSetResponse({
     this.payload,
@@ -9617,9 +9622,7 @@ class GetReadSetResponse {
 
   Map<String, dynamic> toJson() {
     final payload = this.payload;
-    return {
-      if (payload != null) 'payload': base64Encode(payload),
-    };
+    return {};
   }
 }
 

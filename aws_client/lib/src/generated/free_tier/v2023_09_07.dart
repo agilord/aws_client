@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2023_09_07.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// You can use the Amazon Web Services Free Tier API to query programmatically
 /// your Free Tier usage data.

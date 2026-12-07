@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2021_02_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Operations for Amazon Web Services Account Management
 class Account {

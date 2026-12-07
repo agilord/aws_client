@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2022_10_30.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Welcome to the API Reference Guide for zonal shift and zonal autoshift in
 /// Amazon Application Recovery Controller (ARC).

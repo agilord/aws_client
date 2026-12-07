@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2017_10_14.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// API for AWS Elemental MediaLive
 class MediaLive {
@@ -1971,7 +1976,7 @@ class MediaLive {
       exceptionFnMap: _exceptionFns,
     );
     return DescribeInputDeviceThumbnailResponse(
-      body: await response.stream.toBytes(),
+      body: response.stream,
       contentLength:
           _s.extractHeaderIntValue(response.headers, 'Content-Length'),
       contentType: _s
@@ -7810,7 +7815,7 @@ class DescribeInputDeviceResponse {
 class DescribeInputDeviceThumbnailResponse {
   /// The binary data for the thumbnail that the Link device has most recently
   /// sent to MediaLive.
-  final Uint8List? body;
+  final _s.ByteStream? body;
 
   /// The length of the content.
   final int? contentLength;
@@ -7838,9 +7843,7 @@ class DescribeInputDeviceThumbnailResponse {
     final contentType = this.contentType;
     final eTag = this.eTag;
     final lastModified = this.lastModified;
-    return {
-      if (body != null) 'body': base64Encode(body),
-    };
+    return {};
   }
 }
 

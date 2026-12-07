@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2020_12_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon DevOps Guru is a fully managed service that helps you identify
 /// anomalous behavior in business critical operational applications. You

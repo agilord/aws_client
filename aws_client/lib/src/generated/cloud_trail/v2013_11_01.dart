@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2013_11_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// This is the CloudTrail API Reference. It provides descriptions of actions,
 /// data types, common parameters, and common errors for CloudTrail.

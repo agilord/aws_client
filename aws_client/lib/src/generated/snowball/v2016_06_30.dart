@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2016_06_30.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// The Amazon Web Services Snow Family provides a petabyte-scale data transport
 /// solution that uses secure devices to transfer large amounts of data between

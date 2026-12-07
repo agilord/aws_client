@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2021_06_30.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon EventBridge Scheduler is a serverless scheduler that allows you to
 /// create, run, and manage tasks from one central, managed service. EventBridge

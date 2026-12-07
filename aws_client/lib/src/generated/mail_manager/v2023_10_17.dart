@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2023_10_17.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// The Amazon SES Mail Manager API contains operations and data types that
 /// comprise the Mail Manager feature of <a

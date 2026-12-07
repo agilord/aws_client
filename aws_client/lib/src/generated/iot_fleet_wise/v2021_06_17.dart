@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2021_06_17.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon Web Services IoT FleetWise is a fully managed service that you can
 /// use to collect, model, and transfer vehicle data to the Amazon Web Services

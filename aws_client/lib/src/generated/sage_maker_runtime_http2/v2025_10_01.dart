@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2025_10_01.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// The Amazon SageMaker AI runtime HTTP/2 API.
 class SageMakerRuntimeHttp2 {

@@ -21,7 +21,12 @@ import '../../shared/shared.dart'
 
 import 'v2015_07_09.endpoints.dart' as _endpoints;
 export '../../shared/shared.dart'
-    show AwsClientCredentials, AwsException, GenericAwsException, RetryOptions;
+    show
+        AwsRequestBody,
+        AwsClientCredentials,
+        AwsException,
+        GenericAwsException,
+        RetryOptions;
 
 /// Amazon API Gateway helps developers deliver robust, secure, and scalable
 /// mobile and web application back ends. API Gateway allows developers to
