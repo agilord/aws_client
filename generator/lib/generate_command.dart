@@ -11,6 +11,7 @@ import 'package:yaml/yaml.dart';
 import 'builders/endpoint_resolver_builder.dart';
 import 'builders/endpoint_tests_builder.dart';
 import 'builders/library_builder.dart';
+import 'builders/package_root_builder.dart';
 import 'builders/partitions_builder.dart';
 import 'builders/test_all_builder.dart';
 import 'builders/test_suite_builder.dart';
@@ -158,9 +159,6 @@ from the downloaded models, plus the protocol conformance test suite.''';
         // create directories
         final baseDir = '$generatedDir/${api.directoryName}';
         final serviceFile = File('$baseDir/${api.fileBasename}.dart');
-        final entryBasename =
-            '${api.directoryName}_${api.fileBasename.substring(1)}';
-        final entryFile = File('$libDir/$entryBasename.dart');
 
         final sourcePath =
             'src/generated/${api.directoryName}/${api.fileBasename}.dart';
@@ -172,18 +170,11 @@ from the downloaded models, plus the protocol conformance test suite.''';
         }
 
         serviceFile.parent.createSync(recursive: true);
-        entryFile.parent.createSync(recursive: true);
-
-        var entryContent = '''
-export '../src/generated/${api.directoryName}/${api.fileBasename}.dart';
-''';
 
         var serviceText = buildService(api, sharedLibraryPath: '../../shared');
         serviceText = _formatter.format(serviceText, uri: serviceFile.uri);
-        entryContent = _formatter.format(entryContent);
 
         serviceFile.writeAsStringSync(serviceText);
-        entryFile.writeAsStringSync(entryContent);
 
         final ruleSet = api.metadata.endpointRuleSet;
         if (ruleSet != null) {
@@ -231,6 +222,9 @@ export 'src/dynamo_document/src/translator.dart';
 export 'src/credential_providers/aws_credential_providers.dart';
 ''');
 
+    File(p.join(libDir, 'aws_client.dart'))
+        .writeAsStringSync(_formatter.format(buildPrimaryLibrary()));
+
     var readmeTemplate =
         File(p.join(_packageDir, 'README.template.md')).readAsStringSync();
     readmeTemplate = readmeTemplate.replaceAll('<!-- INSERT API LIST -->',
@@ -260,8 +254,9 @@ export 'src/credential_providers/aws_credential_providers.dart';
   /// `lib/src/{shared,dynamo_document,credential_providers}` in place.
   ///
   /// Invariant: everything directly under `lib/` (the per-API barrels plus
-  /// `dynamo_document.dart` and `credential_providers.dart`) is generated, and
-  /// `lib/src/generated/` is fully generated. Hand-written code must live under
+  /// `aws_client.dart`, `dynamo_document.dart` and `credential_providers.dart`)
+  /// is generated, and `lib/src/generated/` is fully generated. Hand-written
+  /// code must live under
   /// `lib/src/{shared,dynamo_document,credential_providers}/`, which is never
   /// touched here. Do not add hand-written libraries at the root of `lib/`.
   void _clearGeneratedSources(String libDir) {

@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import '../../../dynamo_db_2012_08_10.dart';
+import '../../generated/dynamo_db/v2012_08_10.dart';
 
 AttributeValue toAttributeValue(dynamic value) {
   if (value == null) {

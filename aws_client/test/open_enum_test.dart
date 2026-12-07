@@ -1,7 +1,7 @@
 @TestOn('vm')
 library;
 
-import 'package:aws_client/app_sync_2017_07_25.dart';
+import 'package:aws_client/app_sync.dart';
 import 'package:test/test.dart';
 
 void main() {
