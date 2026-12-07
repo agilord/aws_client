@@ -63,7 +63,8 @@ class Api {
 
   bool get generateJson => generateFromJson || generateToJson;
 
-  bool get generateFromXml => usesQueryProtocol || usesRestXmlProtocol;
+  bool get generateFromXml =>
+      usesQueryProtocol || usesRestXmlProtocol || usesEc2Protocol;
 
   bool get generateToXml => usesRestXmlProtocol;
 

@@ -22,7 +22,3 @@ dart bin/generate.dart generate
 This downloads the JSON API definitions (if needed) and regenerates the
 `aws_client` package and its protocol conformance test suite. See the
 [generator README](/generator/README.md) for more options.
-
-# TODO
-
-- Implement EC2 protocol

@@ -429,6 +429,7 @@ The following is a list of APIs that are currently available inside this package
 - Amazon DynamoDB (`package:aws_client/dynamo_db.dart`)
 - Amazon Elastic Block Store (`package:aws_client/ebs.dart`)
 - AWS EC2 Instance Connect (`package:aws_client/ec2_instance_connect.dart`)
+- Amazon Elastic Compute Cloud (`package:aws_client/ec2.dart`)
 - Amazon Elastic Container Registry Public (`package:aws_client/ecr_public.dart`)
 - Amazon Elastic Container Registry (`package:aws_client/ecr.dart`)
 - Amazon EC2 Container Service (`package:aws_client/ecs.dart`)

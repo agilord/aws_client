@@ -17,12 +17,14 @@ Api apiFromSmithy(SmithyModel model, {required String uid, String? serviceId}) {
     TraitIds.restJson1 => ('rest-json', null, false),
     TraitIds.restXml => ('rest-xml', null, false),
     TraitIds.awsQuery => ('query', null, false),
+    TraitIds.ec2Query => ('ec2', null, false),
     final p => throw UnsupportedError('from_smithy: unsupported protocol $p'),
   };
 
   final rest = protocol == 'rest-json' || protocol == 'rest-xml';
   final query = protocol == 'query';
-  final xml = protocol == 'rest-xml' || query;
+  final ec2 = protocol == 'ec2';
+  final xml = protocol == 'rest-xml' || query || ec2;
 
   final svcTrait = service.traits.object(TraitIds.awsApiService) ?? const {};
   final sigv4 = service.traits.object(TraitIds.sigv4);
@@ -55,7 +57,7 @@ Api apiFromSmithy(SmithyModel model, {required String uid, String? serviceId}) {
         ? signingName
         : null,
     targetPrefix: usesTarget ? _local(serviceEntry.key) : null,
-    xmlNamespace: query
+    xmlNamespace: query || ec2
         ? (service.traits.object(TraitIds.xmlNamespace)?['uri'] as String?)
         : null,
     uid: uid,
@@ -357,6 +359,8 @@ Member _member(String name, ShapeRef ref, SmithyModel model, bool rest,
     idempotencyToken: t.has(TraitIds.idempotencyToken),
     location: location,
     locationName: locationName,
+    // Only ec2Query models carry it, and only the EC2 builder reads it.
+    queryName: t.string(TraitIds.ec2QueryName),
     flattened: xml && t.has(TraitIds.xmlFlattened),
     xmlAttribute: xml && t.has(TraitIds.xmlAttribute),
     xmlNamespace: xml ? _xmlNs(t) : null,

@@ -7,6 +7,7 @@ class TraitIds {
   static const restXml = 'aws.protocols#restXml';
   static const awsQuery = 'aws.protocols#awsQuery';
   static const ec2Query = 'aws.protocols#ec2Query';
+  static const ec2QueryName = 'aws.protocols#ec2QueryName';
 
   static const awsApiService = 'aws.api#service';
   static const sigv4 = 'aws.auth#sigv4';

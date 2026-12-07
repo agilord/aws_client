@@ -40,7 +40,7 @@ void main() {
 }
 
 String _emptyBody(Api api) {
-  if (api.usesRestXmlProtocol || api.usesQueryProtocol) {
+  if (api.usesRestXmlProtocol || api.usesQueryProtocol || api.usesEc2Protocol) {
     return "'<Response></Response>'";
   }
   return "'{}'";

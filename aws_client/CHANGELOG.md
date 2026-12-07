@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.0
+
+- Added the Amazon EC2 client, `package:aws_client/ec2.dart`. The package never
+  had a working one: up to 0.8.0 every EC2 operation threw
+  `UnimplementedError`, and from 0.9.0 the library was missing because the
+  generator did not support EC2's own query protocol (`ec2Query`), which it now
+  does.
+
 ## 0.11.1
 
 - S3 calls on a bucket itself (`listObjectsV2`, `listMultipartUploads`,

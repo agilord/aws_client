@@ -122,13 +122,13 @@ Iterable<String> queryLines(String variable,
         descriptor: shape.value, prefixes: valueEntryKey);
     yield '},';
   } else {
-    final code = _encodeQueryCode(shape, variable,
+    final code = encodeQueryCode(shape, variable,
         member: member, descriptor: descriptor);
     yield "'${prefixes.join('.')}': $code$idempotency,";
   }
 }
 
-String _encodeQueryCode(Shape shape, String variable,
+String encodeQueryCode(Shape shape, String variable,
     {Member? member, Descriptor? descriptor}) {
   if (member?.jsonvalue == true || descriptor?.jsonvalue == true) {
     return 'jsonEncode($variable)';
