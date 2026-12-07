@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.12.0
+
+- **Breaking:** removed the dated service libraries such as
+  `package:aws_client/s3_2006_03_01.dart`. Since 0.9.0 every service has a
+  single API version, so each one duplicated its undated library: import
+  `package:aws_client/s3.dart` instead.
+- Added `package:aws_client/aws_client.dart`, one import for the credentials,
+  credential providers, retry options and base exceptions shared by every
+  service.
+- Both changes shorten pub.dev's analysis of the package, which was running
+  out of time and left it with no pub points.
+
 ## 0.11.1
 
 - S3 calls on a bucket itself (`listObjectsV2`, `listMultipartUploads`,

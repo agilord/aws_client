@@ -1,8 +1,8 @@
 @TestOn('vm')
 library;
 
-import 'package:aws_client/firehose_2015_08_04.dart';
-import 'package:aws_client/sqs_2012_11_05.dart';
+import 'package:aws_client/firehose.dart';
+import 'package:aws_client/sqs.dart';
 import 'package:test/test.dart';
 
 void main() {

@@ -5,7 +5,7 @@ import '../../shared/shared.dart';
 ///
 /// ```dart
 /// import 'package:aws_client/credential_providers.dart';
-/// import 'package:aws_client/sts_2011_06_15.dart';
+/// import 'package:aws_client/sts.dart';
 ///
 /// final sts = Sts(
 ///  credentialsProvider: ChainedCredentialProvider([

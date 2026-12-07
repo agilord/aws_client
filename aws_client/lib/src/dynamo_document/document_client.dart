@@ -1,8 +1,8 @@
-import '../../dynamo_db_2012_08_10.dart';
+import '../generated/dynamo_db/v2012_08_10.dart';
 import '../shared/shared.dart';
 import 'src/translator.dart';
 
-export '../../dynamo_db_2012_08_10.dart';
+export '../generated/dynamo_db/v2012_08_10.dart';
 
 /// The document client simplifies working with items in Amazon DynamoDB
 /// by abstracting away the notion of attribute values. This abstraction
