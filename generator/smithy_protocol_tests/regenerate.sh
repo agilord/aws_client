@@ -12,7 +12,7 @@ if ! command -v smithy >/dev/null 2>&1; then
 fi
 
 mkdir -p ast
-PROTOCOLS=(awsJson1_0 awsJson1_1 restJson1 restXml awsQuery)
+PROTOCOLS=(awsJson1_0 awsJson1_1 restJson1 restXml awsQuery ec2Query)
 for proto in "${PROTOCOLS[@]}"; do
   echo "Converting $proto ..."
   # Write to a temp file and move into place only on success, so a failed
