@@ -99,7 +99,7 @@ from the downloaded models, plus the protocol conformance test suite.''';
     final files = dir.listSync().whereType<File>().toList();
     files.sort((a, b) => a.path.compareTo(b.path));
     final services = <String>{};
-    final readmeDescriptions = <String>{};
+    final readmeDescriptions = <String, String>{};
 
     for (var ent in files) {
       final name = ent.uri.pathSegments.last;
@@ -153,8 +153,8 @@ from the downloaded models, plus the protocol conformance test suite.''';
         printPercentageInPlace(
             percentage, 'Generating API ${api.metadata.serviceFullName}');
 
-        readmeDescriptions.add(
-            '${api.metadata.serviceFullName} (`package:aws_client/${api.directoryName}.dart`)');
+        readmeDescriptions[api.directoryName] =
+            '${api.metadata.serviceFullName} (`package:aws_client/${api.directoryName}.dart`)';
 
         // create directories
         final baseDir = '$generatedDir/${api.directoryName}';
@@ -225,19 +225,27 @@ export 'src/credential_providers/aws_credential_providers.dart';
     File(p.join(libDir, 'aws_client.dart'))
         .writeAsStringSync(_formatter.format(buildPrimaryLibrary()));
 
-    var readmeTemplate =
-        File(p.join(_packageDir, 'README.template.md')).readAsStringSync();
-    readmeTemplate = readmeTemplate.replaceAll('<!-- INSERT API LIST -->',
-        readmeDescriptions.map((d) => '- $d').join('\n'));
-    readmeTemplate = readmeTemplate
-        .replaceAllMapped(RegExp(r'<!-- INCLUDE: (\S+) -->'), (m) {
-      final rel = m.group(1)!;
-      final lang = p.extension(rel).replaceFirst('.', '');
-      final code =
-          File(p.join(_packageDir, rel)).readAsStringSync().trimRight();
-      return '```$lang\n$code\n```';
-    });
-    File(p.join(_packageDir, 'README.md')).writeAsStringSync(readmeTemplate);
+    final unpublished = parseUnpublishedServices(
+        File('unpublished_services.txt').readAsStringSync());
+    final unknown = unpublished.difference(latestEntry.keys.toSet());
+    if (unknown.isNotEmpty) {
+      throw StateError('unpublished_services.txt lists services that are no '
+          'longer generated: ${unknown.join(', ')}');
+    }
+    final required = unpublished.intersection(servicesUsedByHandWrittenCode);
+    if (required.isNotEmpty) {
+      throw StateError('unpublished_services.txt lists services the '
+          'hand-written code imports: ${required.join(', ')}');
+    }
+    File(p.join(_packageDir, '.pubignore'))
+        .writeAsStringSync(buildPubignore(unpublished));
+
+    File(p.join(_packageDir, 'README.md')).writeAsStringSync(buildReadme(
+      File(p.join(_packageDir, 'README.template.md')).readAsStringSync(),
+      readmeDescriptions,
+      unpublished,
+      (path) => File(p.join(_packageDir, path)).readAsStringSync(),
+    ));
 
     printPercentageInPlace(100, 'Done');
     print('\n');

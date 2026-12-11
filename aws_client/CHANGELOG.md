@@ -1,7 +1,12 @@
 # Changelog
 
-## 0.12.1
+## 0.13.0
 
+- **Breaking:** the pub.dev release leaves out 273 rarely used services, so
+  that pub.dev's analysis of the package stays within its limits. They are
+  still generated and tested in the GitHub repository: the README lists them
+  under "Services available from GitHub only", with the git dependency to use
+  one. Open an issue to have one published again.
 - Added Amazon EC2 (`package:aws_client/ec2.dart`).
 
 ## 0.12.0

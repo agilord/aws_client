@@ -151,3 +151,23 @@ best-effort basis; issues and pull requests are welcome.
 The following is a list of APIs that are currently available inside this package.
 
 <!-- INSERT API LIST -->
+
+## Services available from GitHub only
+
+The pub.dev release leaves out the rarely used services below, so that
+pub.dev's analysis of this large package stays within its limits. They are
+generated and tested like the others: to use one, depend on the GitHub
+repository instead of pub.dev.
+
+```yaml
+dependencies:
+  aws_client:
+    git:
+      url: https://github.com/agilord/aws_client.git
+      path: aws_client
+      ref: v0.13.0 # a release tag
+```
+
+To have one of them published on pub.dev again, open an issue.
+
+<!-- INSERT GITHUB-ONLY API LIST -->
